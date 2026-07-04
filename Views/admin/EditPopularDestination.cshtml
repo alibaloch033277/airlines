@@ -1,0 +1,76 @@
+@model WebApplication1.Models.PopularDestination
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit Popular Destination";
+}
+
+<div class="row justify-content-center">
+    <div class="col-xl-6 col-lg-8 col-md-10 col-sm-12 col-12">
+        <div class="card shadow-sm" style="border-radius: 12px; border: none; box-shadow: 0 5px 25px rgba(0,0,0,0.07);">
+            <div class="card-header text-center" style="background: #000; border-radius: 12px 12px 0 0; padding: 20px;">
+                <h5 class="mb-0 text-white" style="font-weight: 700; font-size: 18px;">
+                    <i class="las la-edit" style="margin-right: 8px;"></i>Edit Destination
+                </h5>
+            </div>
+            <div class="card-body" style="padding: 30px;">
+                <form action="@Url.Action("EditPopularDestination", "Admin")" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="Id" value="@Model.Id" />
+
+                    <div class="form-group mb-3">
+                        <label for="CityName" style="font-weight: 600; color: #333; margin-bottom: 6px; display: block;">City Name</label>
+                        <input id="CityName" name="CityName" type="text" class="form-control" value="@Model.CityName" required
+                               style="border-radius: 7px; border: 1px solid #ddd; padding: 10px 14px; font-size: 14px;">
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label for="AirlineName" style="font-weight: 600; color: #333; margin-bottom: 6px; display: block;">Airline Name</label>
+                        <select id="AirlineName" name="AirlineName" class="form-control" required
+                                style="border-radius: 7px; border: 1px solid #ddd; padding: 10px 14px; font-size: 14px; appearance: auto;">
+                            <option value="">-- Select Airline --</option>
+                            @if (ViewBag.AirlineNames != null)
+                            {
+                                foreach (var airline in ViewBag.AirlineNames)
+                                {
+                                    if (airline == Model.AirlineName)
+                                    {
+                                        <option value="@airline" selected>@airline</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@airline">@airline</option>
+                                    }
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="StartingPrice" style="font-weight: 600; color: #333; margin-bottom: 6px; display: block;">Starting Price ($)</label>
+                        <input id="StartingPrice" name="StartingPrice" type="number" step="0.01" min="0" class="form-control" value="@Model.StartingPrice" required
+                               style="border-radius: 7px; border: 1px solid #ddd; padding: 10px 14px; font-size: 14px;">
+                    </div>
+
+                    <div class="form-group mb-2">
+                        <label style="font-weight: 600; color: #333; margin-bottom: 6px; display: block;">Current Image</label>
+                        <img src="@Model.ImageUrl" style="width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;" alt="Current Image" />
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label for="ImageFile" style="font-weight: 600; color: #333; margin-bottom: 6px; display: block;">Change Image <span style="color:#aaa; font-weight:400; font-size:12px;">(optional - leave empty to keep current)</span></label>
+                        <input id="ImageFile" name="ImageFile" type="file" class="form-control" accept="image/*"
+                               style="border-radius: 7px; border: 1px solid #ddd; padding: 10px 14px; font-size: 14px;">
+                    </div>
+
+                    <div class="d-flex" style="gap: 10px;">
+                        <button type="submit" class="btn text-white flex-fill" style="background-color: #000; border-radius: 7px; padding: 12px; font-weight: 600; border: none;">
+                            <i class="las la-save"></i> Save Changes
+                        </button>
+                        <a href="@Url.Action("PopularDestinations", "Admin")" class="btn flex-fill" style="background-color: #f4f4f4; color: #555; border-radius: 7px; padding: 12px; font-weight: 600; border: 1px solid #ddd;">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

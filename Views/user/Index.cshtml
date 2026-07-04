@@ -1,0 +1,418 @@
+@model List<WebApplication1.Models.PopularDestination>
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "Home";
+}
+
+<!-- Banner Section -->
+<section class="banner-section">
+    <div class="banner-element" data-aos="fade-left" data-aos-duration="1200">
+        <img src="~/flynext_assets/images/element/element-1.png" alt="element">
+    </div>
+    <div class="banner-element-two">
+        <img src="~/flynext_assets/images/element/element-3.png" alt="element">
+    </div>
+    <div class="banner-element-three">
+        <img src="~/flynext_assets/images/element/element-4.png" alt="element">
+    </div>
+    <div class="banner-element-four">
+        <img src="~/flynext_assets/images/element/element-5.png" alt="element">
+    </div>
+    <div class="banner-social-area">
+        <ul class="banner-social">
+            <li><a href="#0"><i class="fab fa-facebook-f"></i></a></li>
+            <li><a href="#0" class="active"><i class="fab fa-twitter"></i></a></li>
+            <li><a href="#0"><i class="fab fa-youtube"></i></a></li>
+            <li><a href="#0"><i class="fab fa-instagram"></i></a></li>
+        </ul>
+    </div>
+    <div class="container-fluid">
+        <div class="row justify-content-center align-items-center mb-30-none">
+            <div class="col-xxl-5 col-xl-6 col-lg-12 mb-30">
+                <div class="banner-content" data-aos="fade-right" data-aos-duration="1800">
+                    <span class="sub-title"><span>Air</span>ways</span>
+                    <h1 class="title">Book your flight instantly</h1>
+                    <p>Airways proudly raises the bar and exceeds the standard for luxury and corporate
+                        flight services. We pride ourselves on offering a professional service.</p>
+                    <div class="banner-btn">
+                        <a href="@Url.Action("FlightStatus", "User")" class="btn--base"><i
+                                class="fas fa-chevron-right mr-2"></i> Check Flight Status</a>
+                        <a href="@Url.Action("Register", "User")" class="btn--base active">Create Account <i
+                                class="icon-Group-2361 ml-2"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-7 col-xl-6 col-lg-6 mb-30">
+                <div class="banner-thumb">
+                    <img src="~/flynext_assets/images/element/element-2.png" alt="element">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Scroll To Top -->
+<a href="#" class="scrollToTop">
+    <i class="las la-dot-circle"></i>
+    <span>Top</span>
+</a>
+
+<!-- Search / Booking Section -->
+<section class="booking-section ptb-120">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-12 text-center">
+                <div class="section-header">
+                    <span class="sub-title"><span>Book</span> Now</span>
+                    <h2 class="section-title">Search Available Flights</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-xl-10">
+                <div class="booking-form-area" style="background: #fff; border-radius: 12px; padding: 45px; box-shadow: 0 15px 40px rgba(0,0,30,0.08);">
+                    
+                    <datalist id="fromCities">
+                        @if(ViewBag.FromCities != null) {
+                            foreach(var city in ViewBag.FromCities) {
+                                <option value="@city"></option>
+                            }
+                        }
+                    </datalist>
+                    
+                    <datalist id="toCities">
+                        @if(ViewBag.ToCities != null) {
+                            foreach(var city in ViewBag.ToCities) {
+                                <option value="@city"></option>
+                            }
+                        }
+                    </datalist>
+
+                    <form action="@Url.Action("Results", "User")" method="GET">
+                        <div class="row mb-30-none">
+                            <div class="col-xl-6 col-lg-6 form-group">
+                                <label style="font-weight: 700; color: #000033; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; display: block;">From</label>
+                                <div style="position: relative;">
+                                    <i class="las la-plane-departure" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 20px; color: #0099cc;"></i>
+                                    <input type="text" class="form--control" name="origin" list="fromCities" placeholder="e.g. Karachi" required style="padding-left: 45px; border: 1px solid #e5e5e5; border-radius: 8px;">
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-lg-6 form-group">
+                                <label style="font-weight: 700; color: #000033; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; display: block;">To</label>
+                                <div style="position: relative;">
+                                    <i class="las la-plane-arrival" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 20px; color: #0099cc;"></i>
+                                    <input type="text" class="form--control" name="destination" list="toCities" placeholder="e.g. Dubai" required style="padding-left: 45px; border: 1px solid #e5e5e5; border-radius: 8px;">
+                                </div>
+                            </div>
+                            
+                            <!-- Middle row divider for visual clarity -->
+                            <div class="col-12"><hr style="border-top: 1px solid #f0f0f0; margin: 15px 0 25px;"></div>
+
+                            <div class="col-xl-4 col-lg-4 form-group">
+                                <label style="font-weight: 700; color: #000033; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; display: block;">Departure Date</label>
+                                <div style="position: relative;">
+                                    <input type="date" class="form--control" name="departure" required style="border: 1px solid #e5e5e5; border-radius: 8px; padding-right: 15px;">
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-4 form-group">
+                                <label style="font-weight: 700; color: #000033; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; display: block;">Class</label>
+                                <select class="form-control form-select-custom" name="class" style="border: 1px solid #e5e5e5; border-radius: 8px; height: 50px; padding: 0 15px; color: #000033; background-color: #fff;">
+                                    <option value="Any">All Classes</option>
+                                    <option value="Economy">Economy</option>
+                                    <option value="Business">Business</option>
+                                </select>
+                            </div>
+                            <div class="col-xl-4 col-lg-4 form-group">
+                                <label style="font-weight: 700; color: #000033; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; display: block;">Passengers</label>
+                                <select class="form-control form-select-custom" name="passengers" style="border: 1px solid #e5e5e5; border-radius: 8px; height: 50px; padding: 0 15px; color: #000033; background-color: #fff;">
+                                    <option value="1">1 Adult</option>
+                                    <option value="2">2 Adults</option>
+                                    <option value="3">3 Adults</option>
+                                    <option value="4">4+ Adults</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-lg-12 form-group text-center mt-3 pt-3">
+                                <button type="submit" class="btn--base" style="padding: 12px 40px; font-size: 16px; border-radius: 30px;">
+                                    <i class="las la-search mr-2"></i> Search Flights
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <style>
+                        /* Fix nice-select plugin overriding our select styles */
+                        .booking-form-area .nice-select {
+                            width: 100% !important;
+                            height: 50px !important;
+                            line-height: 48px !important;
+                            border: 1px solid #e5e5e5 !important;
+                            border-radius: 8px !important;
+                            background-color: #fff !important;
+                        }
+                        .booking-form-area .nice-select .current {
+                            color: #000033 !important;
+                            font-weight: 600;
+                            display: block;
+                        }
+                        .booking-form-area .nice-select .list {
+                            width: 100% !important;
+                        }
+                        .booking-form-area .nice-select .option {
+                            color: #000033 !important;
+                        }
+                    </style>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Destinations -->
+<section class="deals-section ptb-120 bg--gray">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-12 text-center">
+                <div class="section-header">
+                    <span class="sub-title"><span>Explore</span> Routes</span>
+                    <h2 class="section-title">Popular Destinations</h2>
+                    <p>Discover our most booked routes. Click to find the best fares.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center mb-30-none">
+            @if (Model != null && Model.Count() > 0)
+            {
+                foreach (var item in Model)
+                {
+            <div class="col-xl-4 col-lg-4 col-md-6 mb-30">
+                <div class="deals-item" style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s ease;">
+                    <a href="@Url.Action("Results", "User", new { destination = item.CityName })" style="display: block; text-decoration: none; color: inherit;">
+                        <div class="deals-thumb" style="height: 250px; overflow: hidden;">
+                            <img src="@item.ImageUrl" alt="@item.CityName" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+                        </div>
+                        <div class="deals-content" style="padding: 25px;">
+                            <h3 class="title" style="font-family: 'Playfair Display', serif; color: #000033;">@item.CityName</h3>
+                            <p style="margin-bottom: 5px; color: #666;"><i class="las la-plane-departure" style="color: #0099cc;"></i> @item.AirlineName</p>
+                            <div class="deals-btn" style="margin-top: 15px;">
+                                <span style="font-size: 22px; font-weight: 800; color: #0099cc;">From $@item.StartingPrice.ToString("0.00")</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center">
+                    <p>No popular destinations currently available.</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="choose-section ptb-120">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-12 text-center">
+                <div class="section-header">
+                    <span class="sub-title"><span>Simple</span> & Fast</span>
+                    <h2 class="section-title">How It Works</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center mb-30-none">
+            <div class="col-xl-4 col-lg-4 col-md-6 mb-30">
+                <div class="choose-item text-center" style="padding: 40px 25px;">
+                    <div class="choose-icon" style="margin-bottom: 25px;">
+                        <i class="las la-search" style="font-size: 60px; color: #0099cc;"></i>
+                    </div>
+                    <div class="choose-content">
+                        <h3 class="title">Search Flights</h3>
+                        <p>Enter your origin, destination and travel dates to find the best available flights.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-4 col-md-6 mb-30">
+                <div class="choose-item text-center" style="padding: 40px 25px;">
+                    <div class="choose-icon" style="margin-bottom: 25px;">
+                        <i class="las la-ticket-alt" style="font-size: 60px; color: #0099cc;"></i>
+                    </div>
+                    <div class="choose-content">
+                        <h3 class="title">Choose & Book</h3>
+                        <p>Compare prices, select your preferred flight and complete the booking in minutes.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-4 col-md-6 mb-30">
+                <div class="choose-item text-center" style="padding: 40px 25px;">
+                    <div class="choose-icon" style="margin-bottom: 25px;">
+                        <i class="las la-plane-departure" style="font-size: 60px; color: #0099cc;"></i>
+                    </div>
+                    <div class="choose-content">
+                        <h3 class="title">Fly & Enjoy</h3>
+                        <p>Get your e-ticket instantly, earn SkyMiles and enjoy a premium travel experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats / Counter Section -->
+<style>
+    .counter-section .title { color: #fff; margin-left: 5px; }
+    .counter-section p { color: #ccc; font-size: 18px; font-weight: 500; margin-top: 10px; }
+    .counter-section .odo-area { display: flex; justify-content: center; align-items: baseline; }
+    .counter-section .odo-title { color: #fff; }
+</style>
+<section class="counter-section ptb-120 section--bg">
+    <div class="container">
+        <div class="row justify-content-center mb-30-none">
+            <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 mb-30">
+                <div class="counter-item text-center">
+                    <div class="counter-content">
+                        <div class="odo-area">
+                            <h2 class="odo-title odometer" data-odometer-final="200">0</h2>
+                            <h2 class="title">+</h2>
+                        </div>
+                        <p>Destinations</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 mb-30">
+                <div class="counter-item text-center">
+                    <div class="counter-content">
+                        <div class="odo-area">
+                            <h2 class="odo-title odometer" data-odometer-final="50">0</h2>
+                            <h2 class="title">+</h2>
+                        </div>
+                        <p>Aircraft Fleet</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 mb-30">
+                <div class="counter-item text-center">
+                    <div class="counter-content">
+                        <div class="odo-area">
+                            <h2 class="odo-title odometer" data-odometer-final="2">0</h2>
+                            <h2 class="title">M+</h2>
+                        </div>
+                        <p>Happy Passengers</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 mb-30">
+                <div class="counter-item text-center">
+                    <div class="counter-content">
+                        <div class="odo-area">
+                            <h2 class="odo-title odometer" data-odometer-final="98">0</h2>
+                            <h2 class="title">%</h2>
+                        </div>
+                        <p>On-Time Rate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials / Reviews -->
+<section class="client-section ptb-120">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-12 text-center">
+                <div class="section-header">
+                    <span class="sub-title"><span>Reviews</span></span>
+                    <h2 class="section-title">What Our Passengers Say</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center mb-30-none">
+            <div class="col-xl-4 col-lg-4 col-md-6 mb-30">
+                <div class="client-item">
+                    <div class="client-header">
+                        <div class="client-quote">
+                            <img src="~/flynext_assets/images/client/quote.png" alt="quote">
+                        </div>
+                    </div>
+                    <div class="client-content">
+                        <p>"The booking process was incredibly smooth. I love the block ticket feature — it gave me flexibility!"</p>
+                    </div>
+                    <div class="client-footer">
+                        <div class="client-footer-left">
+                            <h4 class="title">Sarah Ahmed</h4>
+                            <span class="sub-title">JFK → LHR</span>
+                        </div>
+                        <div class="client-footer-right">
+                            <span class="ratings">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-4 col-md-6 mb-30">
+                <div class="client-item">
+                    <div class="client-header">
+                        <div class="client-quote">
+                            <img src="~/flynext_assets/images/client/quote.png" alt="quote">
+                        </div>
+                    </div>
+                    <div class="client-content">
+                        <p>"Best airline experience I've had. Business class was luxurious and the crew was amazing!"</p>
+                    </div>
+                    <div class="client-footer">
+                        <div class="client-footer-left">
+                            <h4 class="title">Mike Khan</h4>
+                            <span class="sub-title">DXB → ISB</span>
+                        </div>
+                        <div class="client-footer-right">
+                            <span class="ratings">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-4 col-md-6 mb-30">
+                <div class="client-item">
+                    <div class="client-header">
+                        <div class="client-quote">
+                            <img src="~/flynext_assets/images/client/quote.png" alt="quote">
+                        </div>
+                    </div>
+                    <div class="client-content">
+                        <p>"Rescheduling was hassle-free. The pricing is transparent and SkyMiles program is rewarding."</p>
+                    </div>
+                    <div class="client-footer">
+                        <div class="client-footer-left">
+                            <h4 class="title">Priya Rao</h4>
+                            <span class="sub-title">BOM → SIN</span>
+                        </div>
+                        <div class="client-footer-right">
+                            <span class="ratings">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star active"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

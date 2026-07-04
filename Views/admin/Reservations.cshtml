@@ -1,0 +1,93 @@
+@model IEnumerable<WebApplication1.Models.Booking>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Reservations";
+}
+
+<div class="row mb-4">
+    <div class="col-xl-12 d-flex justify-content-between align-items-center">
+        <h3 style="font-family: 'Playfair Display', serif; color: #000033; font-weight: 700;">Manage Reservations</h3>
+        <span style="color: #666; font-size: 14px;">Total: @Model.Count() bookings</span>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="table-responsive">
+        <table class="table admin-table mb-0">
+                <thead style="background: #f8f9fa;">
+                    <tr>
+                        <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">#</th>
+                        <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Booking Ref</th>
+                        <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Passenger</th>
+                        <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Flight</th>
+                        <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Class</th>
+                        <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Date</th>
+                        <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Amount</th>
+                        <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Status</th>
+                        <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="9" style="text-align:center; padding: 40px; color: #999;">No reservations found.</td>
+                        </tr>
+                    }
+                    @{int i = 1;}
+                    @foreach (var b in Model)
+                    {
+                        <tr>
+                            <td style="padding: 15px 25px; vertical-align: middle; color: #999;">@(i++)</td>
+                            <td style="padding: 15px 25px; vertical-align: middle; font-weight: 700; color: #000033;">@(b.ConfirmationNumber ?? b.BlockingNumber)</td>
+                            <td style="padding: 15px 25px; vertical-align: middle;">@b.UserName</td>
+                            <td style="padding: 15px 25px; vertical-align: middle;">@b.FlightNumber</td>
+                            <td style="padding: 15px 25px; vertical-align: middle;">@b.ClassType</td>
+                            <td style="padding: 15px 25px; vertical-align: middle;">@b.BookingDate.ToString("dd MMM yyyy")</td>
+                            <td style="padding: 15px 25px; vertical-align: middle; font-weight: 700; color: #0099cc;">$@b.TotalPrice.ToString("0.00")</td>
+                            <td style="padding: 15px 25px; vertical-align: middle;">
+                                @if (b.Status == "Confirmed")
+                                {
+                                    <span style="background: rgba(40,167,69,0.1); color: #28a745; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">Confirmed</span>
+                                }
+                                else if (b.Status == "Blocked")
+                                {
+                                    <span style="background: rgba(255,193,7,0.1); color: #ffc107; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">Blocked</span>
+                                }
+                                else
+                                {
+                                    <span style="background: rgba(220,53,69,0.1); color: #dc3545; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">Cancelled</span>
+                                }
+                            </td>
+                            <td style="padding: 15px 25px; vertical-align: middle;">
+                                <div style="display: flex; gap: 5px;">
+                                    @if (b.Status != "Confirmed")
+                                    {
+                                        <form asp-action="ConfirmReservation" asp-controller="Admin" method="post" style="margin: 0;">
+                                            <input type="hidden" name="id" value="@b.Id" />
+                                            <button type="submit"
+                                                    style="background: rgba(40,167,69,0.1); color: #28a745; border: none; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor:pointer;">
+                                                <i class="las la-check"></i> Confirm
+                                            </button>
+                                        </form>
+                                    }
+                                    
+                                    @if (b.Status != "Cancelled")
+                                    {
+                                        <form asp-action="CancelReservation" asp-controller="Admin" method="post" style="margin: 0;">
+                                            <input type="hidden" name="id" value="@b.Id" />
+                                            <button type="submit" onclick="return confirm('Are you sure you want to cancel this flight reservation?')"
+                                                    style="background: rgba(220,53,69,0.1); color: #dc3545; border: none; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor:pointer;">
+                                                <i class="las la-times"></i> Cancel
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

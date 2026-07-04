@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Reschedule";
+}
+
+
+        <div class="page-header" style="padding-top: 30px;">
+            <div class="container-sm text-center">
+                <h1 class="page-header-title">Reschedule Your Trip</h1>
+                <p class="page-header-desc">Enter your confirmation number to select new dates for your travel party.</p>
+            </div>
+        </div>
+
+        <section class="section-sm pt-0">
+            <div class="container-sm">
+                <!-- 3.6 Reschedule Ticket -->
+                <div class="card card-glass mb-6">
+                    <form>
+                        <div class="flex items-center gap-4">
+                            <div class="form-group flex-1 m-0">
+                                <label class="form-label">Confirmation Number</label>
+                                <input type="text" class="form-control" value="CNF-8X9Y2A" required>
+                            </div>
+                            <button type="button" class="btn btn-primary" style="margin-top: 24px;">Load Trip Details</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 2: Current Trip Details & New Search -->
+                <div class="card">
+                    <h3 class="mb-4">Current Trip Details</h3>
+                    <div class="flex-between bg-black/20 p-4 rounded-md mb-5 border border-border" style="background: rgba(255,255,255,0.03);">
+                        <div>
+                            <div class="font-bold text-lg">New York (JFK) <i class="fa-solid fa-arrow-right mx-2 text-muted"></i> London (LHR)</div>
+                            <div class="text-sm text-secondary mt-1">Flight AW-104 &bull; Oct 25, 2024 &bull; 1 Adult</div>
+                        </div>
+                    </div>
+
+                    <h4 class="mb-3">Select New Dates</h4>
+                    <form action="results.html" method="GET">
+                        <div class="form-row mb-5">
+                            <div class="form-group">
+                                <label class="form-label">New Departure Date</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="alert alert-info mb-4 text-xs">
+                            <i class="fa-solid fa-circle-info alert-icon"></i>
+                            <div>If there is a difference in ticket prices, your credit card will be charged or credited accordingly.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Search Available Flights</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    

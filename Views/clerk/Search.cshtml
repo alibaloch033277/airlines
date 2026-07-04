@@ -1,0 +1,215 @@
+@model IEnumerable<WebApplication1.Models.Addflight>
+@{
+    Layout = "_ClerkLayout";
+    ViewData["Title"] = "Find Flight";
+}
+
+<style>
+    .search-input {
+        padding: 14px 16px;
+        border-radius: 8px;
+        border: 2px solid #eee;
+        font-family: 'Mulish', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        color: #111;
+        transition: all 0.2s ease;
+        background: #f8f9fa;
+    }
+    .search-input:focus {
+        border-color: #111;
+        background: #fff;
+        box-shadow: none;
+        outline: none;
+    }
+    
+    .search-btn {
+        background: #111;
+        color: #fff;
+        border: none;
+        padding: 14px 24px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 15px;
+        transition: all 0.2s;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    .search-btn:hover { background: #333; color: #fff; }
+
+    .flight-card {
+        border: none;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        margin-bottom: 20px;
+        overflow: hidden;
+    }
+    
+    .flight-header {
+        background: #111;
+        color: #fff;
+        padding: 12px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .flight-body { padding: 25px; }
+
+    .city-label {
+        font-size: 13px;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+    .city-name {
+        font-size: 24px;
+        font-family: 'Playfair Display', serif;
+        font-weight: 800;
+        color: #111;
+        margin: 0;
+    }
+    
+    .flight-path {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        padding: 0 30px;
+    }
+    .flight-path::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: repeating-linear-gradient(90deg, #ccc, #ccc 5px, transparent 5px, transparent 10px);
+        z-index: 1;
+    }
+    .flight-path i {
+        background: #fff;
+        color: #111;
+        padding: 0 15px;
+        font-size: 24px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .price-box {
+        text-align: right;
+    }
+    .price-amount {
+        font-size: 28px;
+        font-weight: 800;
+        color: #111;
+        margin: 0;
+    }
+    .price-label {
+        font-size: 12px;
+        color: #888;
+        font-weight: 600;
+    }
+</style>
+
+<!-- Header -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h3 style="font-family:'Playfair Display',serif; color:#111; font-weight:700; margin:0;">
+            Search Flights
+        </h3>
+        <p style="color:#aaa; font-size:14px; margin:4px 0 0;">Find available routes by city name</p>
+    </div>
+</div>
+
+<!-- Search Form -->
+<div class="card mb-4" style="border:none; border-radius:12px; box-shadow:0 4px 18px rgba(0,0,0,0.06);">
+    <div class="card-body p-4">
+        <form method="get" action="@Url.Action("Search", "Clerk")" class="row g-3 align-items-end">
+            <div class="col-md-9">
+                <label style="font-weight:700; color:#111; margin-bottom:8px;">Search Origin or Destination City</label>
+                <input type="text" name="query" value="@Context.Request.Query["query"]" class="form-control search-input" placeholder="e.g. Dubai, London, New York...">
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="w-100 search-btn">
+                    <i class="las la-search" style="font-size: 18px;"></i> Search
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Results -->
+<div class="row">
+    <div class="col-12">
+        @if (Model != null && Model.Any())
+        {
+            <p style="font-weight: 600; color: #555; margin-bottom: 20px;">Found @Model.Count() flight(s)</p>
+            
+            foreach (var flight in Model)
+            {
+                <div class="flight-card">
+                    <div class="flight-header">
+                        <div style="font-weight: 700; font-size: 14px; letter-spacing: 0.5px;">
+                            <i class="las la-plane-departure"></i> @flight.AirlineName
+                        </div>
+                        <div style="font-size: 13px; opacity: 0.8; font-weight: 600;">
+                            Flight No: @flight.FlightNumber
+                        </div>
+                    </div>
+                    
+                    <div class="flight-body">
+                        <div class="row align-items-center">
+                            <!-- Origin -->
+                            <div class="col-md-3 text-center text-md-start mb-3 mb-md-0">
+                                <div class="city-label">Departure</div>
+                                <h4 class="city-name">@flight.FromCity</h4>
+                                <div style="font-size: 15px; font-weight: 700; color: #444; margin-top: 5px;">@flight.DepartureTime</div>
+                            </div>
+                            
+                            <!-- Path -->
+                            <div class="col-md-3 mb-3 mb-md-0">
+                                <div class="flight-path">
+                                    <i class="las la-plane"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- Destination -->
+                            <div class="col-md-3 text-center text-md-start mb-3 mb-md-0">
+                                <div class="city-label">Arrival</div>
+                                <h4 class="city-name">@flight.ToCity</h4>
+                                <div style="font-size: 15px; font-weight: 700; color: #444; margin-top: 5px;">@flight.ArrivalTime</div>
+                            </div>
+                            
+                            <!-- Price -->
+                            <div class="col-md-3 text-center text-md-end">
+                                <div class="price-box">
+                                    <div class="price-label">Starting from</div>
+                                    <h3 class="price-amount">$@flight.EconomyPrice</h3>
+                                    <div style="font-size: 12px; font-weight: 600; color: #28a745; margin-top: 5px;">
+                                        <i class="las la-check-circle"></i> @flight.Status
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else if (Context.Request.Query.ContainsKey("query"))
+        {
+            <div class="text-center" style="padding: 60px 20px; background: #fff; border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.06);">
+                <i class="las la-search-minus" style="font-size: 60px; color: #ccc; margin-bottom: 15px;"></i>
+                <h4 style="font-family: 'Playfair Display', serif; font-weight: 700; color: #111;">No flights found</h4>
+                <p style="color: #888;">We couldn't find any flights matching "@Context.Request.Query["query"]". Try searching for a different city.</p>
+            </div>
+        }
+    </div>
+</div>

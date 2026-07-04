@@ -1,0 +1,63 @@
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Add Popular Destination";
+}
+
+<div class="row justify-content-center">
+    <div class="col-xl-6 col-lg-8 col-md-10 col-sm-12 col-12">
+        <div class="card shadow-sm" style="border-radius: 12px; border: none; box-shadow: 0 5px 25px rgba(0,0,0,0.07);">
+            <div class="card-header text-center" style="background: #000; border-radius: 12px 12px 0 0; padding: 20px;">
+                <h5 class="mb-0 text-white" style="font-weight: 700; font-size: 18px;">
+                    <i class="las la-plus-circle" style="margin-right: 8px;"></i>Add Popular Destination
+                </h5>
+            </div>
+            <div class="card-body" style="padding: 30px;">
+                <form action="@Url.Action("AddPopularDestination", "Admin")" method="post" enctype="multipart/form-data">
+                    
+                    <div class="form-group mb-3">
+                        <label for="CityName" style="font-weight: 600; color: #333; margin-bottom: 6px; display: block;">City Name</label>
+                        <input id="CityName" name="CityName" type="text" class="form-control" placeholder="e.g. Dubai, Paris, London" required
+                               style="border-radius: 7px; border: 1px solid #ddd; padding: 10px 14px; font-size: 14px;">
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label for="AirlineName" style="font-weight: 600; color: #333; margin-bottom: 6px; display: block;">Airline Name</label>
+                        <select id="AirlineName" name="AirlineName" class="form-control" required
+                                style="border-radius: 7px; border: 1px solid #ddd; padding: 10px 14px; font-size: 14px; appearance: auto;">
+                            <option value="">-- Select Airline --</option>
+                            @if (ViewBag.AirlineNames != null)
+                            {
+                                foreach (var airline in ViewBag.AirlineNames)
+                                {
+                                    <option value="@airline">@airline</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label for="StartingPrice" style="font-weight: 600; color: #333; margin-bottom: 6px; display: block;">Starting Price ($)</label>
+                        <input id="StartingPrice" name="StartingPrice" type="number" step="0.01" min="0" class="form-control" placeholder="e.g. 250" required
+                               style="border-radius: 7px; border: 1px solid #ddd; padding: 10px 14px; font-size: 14px;">
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label for="ImageFile" style="font-weight: 600; color: #333; margin-bottom: 6px; display: block;">Destination Image</label>
+                        <input id="ImageFile" name="ImageFile" type="file" class="form-control" accept="image/*" required
+                               style="border-radius: 7px; border: 1px solid #ddd; padding: 10px 14px; font-size: 14px;">
+                        <small style="color: #999; font-size: 12px;">Recommended: High quality landscape photo (1200x800)</small>
+                    </div>
+
+                    <div class="d-flex gap-2" style="gap: 10px;">
+                        <button type="submit" class="btn text-white flex-fill" style="background-color: #000; border-radius: 7px; padding: 12px; font-weight: 600; border: none;">
+                            <i class="las la-check-circle"></i> Add Destination
+                        </button>
+                        <a href="@Url.Action("PopularDestinations", "Admin")" class="btn flex-fill" style="background-color: #f4f4f4; color: #555; border-radius: 7px; padding: 12px; font-weight: 600; border: 1px solid #ddd;">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

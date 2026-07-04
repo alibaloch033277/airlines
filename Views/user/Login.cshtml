@@ -1,0 +1,88 @@
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "Sign In";
+}
+
+<!-- Banner Section -->
+<section class="banner-section inner-banner-section bg-overlay-black bg_img" style="background-image: url('/flynext_assets/images/bg/inner-bg.png');">
+    <div class="container-fluid">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-xl-12 text-center">
+                <div class="banner-content">
+                    <h1 class="title">Sign-In</h1>
+                    <div class="breadcrumb-area">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="@Url.Action("Index", "User")">Home</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Sign-In</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Account Section -->
+<section class="account-section bg--gray ptb-120">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-12 text-center">
+                <div class="section-header">
+                    <span class="sub-title"><span>Sign In</span></span>
+                    <h2 class="section-title">Sign in to your account</h2>
+                    <h2>@ViewBag.loginmsg</h2>
+
+                    <span style="color:red">
+                        @ViewBag.loginmsg
+                    </span>
+
+                    <span style="color:red">
+                        @ViewBag.loginms
+                    </span>
+
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-xl-5 col-lg-6">
+                <div class="account-form-area">
+                    <form class="account-form" asp-action="Login" method="post">
+                        <div class="row mb-10-none">
+                            <div class="col-xl-12 form-group">
+                                <label class="icon"><i class="las la-envelope"></i></label>
+                                <input type="email" class="form--control" name="email" placeholder="Email" >
+
+                            </div>
+                            <div class="col-xl-12 form-group">
+                                <label class="icon"><i class="las la-lock"></i></label>
+                                <input type="password" class="form--control" name="password" placeholder="Password" >
+                               
+
+                            </div>
+                            <div class="col-lg-12 form-group text-center">
+                                <button type="submit" class="btn--base w-100">Sign In</button>
+                            </div>
+                            <div class="col-lg-12 text-center">
+                                <div class="or mt-10">
+                                    <label>Or</label>
+                                </div>
+                            </div>
+                            <div class="col-lg-12 form-group google-submit text-center">
+                                <button type="button" class="btn--base w-100" style="background: transparent; color: #333; border: 1px solid #ccc;">
+                                    <i class="lab la-google mr-2" style="color: #ea4335;"></i> Continue With Google
+                                </button>
+                            </div>
+                            <div class="col-lg-12 text-center">
+                                <div class="account-item mt-10">
+                                    <label>Not Registered Yet? <a href="@Url.Action("Register", "User")" class="text--base">Create an account</a></label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

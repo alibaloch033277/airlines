@@ -1,0 +1,77 @@
+@* @{
+    Layout = null;
+    ViewData["Title"] = "Clerk Login";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Airways Terminal</title>
+    <link rel="stylesheet" href="~/flynext_assets/css/fontawesome-all.min.css">
+    <link rel="stylesheet" href="~/flynext_assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/flynext_assets/css/swiper.min.css">
+    <link rel="stylesheet" href="~/flynext_assets/css/line-awesome.min.css">
+    <link rel="stylesheet" href="~/flynext_assets/css/style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <section class="banner-section inner-banner-section bg-overlay-black bg_img" style="background-image: url('/flynext_assets/images/bg/inner-bg.png');">
+            <div class="container-fluid">
+                <div class="row justify-content-center align-items-center">
+                    <div class="col-xl-12 text-center">
+                        <div class="banner-content">
+                            <h1 class="title">Clerk Terminal Access</h1>
+                            <div class="breadcrumb-area">
+                                <nav aria-label="breadcrumb">
+                                    <ol class="breadcrumb">
+                                        <li class="breadcrumb-item"><a href="#">Airways System</a></li>
+                                        <li class="breadcrumb-item active" aria-current="page">Terminal Login</li>
+                                    </ol>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="account-section bg--gray ptb-120">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xl-12 text-center">
+                        <div class="section-header">
+                            <span class="sub-title"><span>Clerk Portal</span></span>
+                            <h2 class="section-title">Sign in to Terminal</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-xl-5 col-lg-6">
+                        <div class="account-form-area">
+                            <form class="account-form" action="@Url.Action("Dashboard", "Clerk")" method="post">
+                                <div class="row mb-10-none">
+                                    <div class="col-xl-12 form-group">
+                                        <label class="icon"><i class="las la-id-badge"></i></label>
+                                        <input type="text" class="form--control" name="clerkId" placeholder="Clerk ID" required>
+                                    </div>
+                                    <div class="col-xl-12 form-group">
+                                        <label class="icon"><i class="las la-lock"></i></label>
+                                        <input type="password" class="form--control" name="password" placeholder="Terminal Pin" required>
+                                    </div>
+                                    <div class="col-lg-12 form-group text-center">
+                                        <button type="submit" class="btn--base w-100">Access Terminal</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <script src="~/flynext_assets/js/jquery.js"></script>
+    <script src="~/flynext_assets/js/bootstrap.min.js"></script>
+</body>
+</html> *@

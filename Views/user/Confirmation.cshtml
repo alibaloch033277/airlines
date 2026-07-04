@@ -1,0 +1,70 @@
+﻿@{
+    ViewData["Title"] = "Confirmation";
+}
+
+
+        <div class="page-header" style="padding-top: 20px; padding-bottom: 0;">
+            <div class="container-md">
+                <div class="steps">
+                    <div class="step done">
+                        <div class="step-circle"><i class="fa-solid fa-check"></i></div>
+                        <div class="step-label">Select Flight</div>
+                    </div>
+                    <div class="step-line done"></div>
+                    <div class="step done">
+                        <div class="step-circle"><i class="fa-solid fa-check"></i></div>
+                        <div class="step-label">Review & Book</div>
+                    </div>
+                    <div class="step-line done"></div>
+                    <div class="step active">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">Confirmation</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="container">
+                <div class="confirmation-box">
+                    <div class="success-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h1 class="conf-title" id="confTitle">Booking Confirmed!</h1>
+                    <p class="conf-subtitle" id="confDesc">Your e-ticket and itinerary have been sent to <strong>john@example.com</strong>.</p>
+
+                    <div class="pnr-box">
+                        <div class="pnr-label">Booking Reference (PNR)</div>
+                        <div class="pnr-code" id="pnrCode">AW9X2B</div>
+                    </div>
+
+                    <div class="conf-actions">
+                        <a href="my-tickets.html" class="btn btn-primary"><i class="fa-solid fa-ticket"></i> View My Tickets</a>
+                        <a href="index.html" class="btn btn-outline"><i class="fa-solid fa-house"></i> Return Home</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+
+@section Scripts {
+    <script>
+        // Check URL parameters to see if it was a Block or Buy
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const type = params.get('type');
+            
+            if (type === 'block') {
+                document.getElementById('confTitle').textContent = 'Ticket Blocked!';
+                document.getElementById('confDesc').innerHTML = 'Your ticket is blocked successfully. You have <strong>3 days</strong> to complete the payment before it expires.';
+                document.getElementById('pnrCode').textContent = 'BLK-7492A';
+            } else {
+                // Generate random PNR for "buy"
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                let pnr = '';
+                for(let i=0; i<6; i++) pnr += chars.charAt(Math.floor(Math.random() * chars.length));
+                document.getElementById('pnrCode').textContent = pnr;
+            }
+        });
+    </script>
+}

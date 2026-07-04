@@ -1,0 +1,97 @@
+@model IEnumerable<WebApplication1.Models.Booking>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Dashboard Overview";
+}
+
+<div class="row mb-30-none mb-4">
+    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 mb-30">
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">
+                <i class="las la-wallet"></i>
+            </div>
+            <div class="admin-stat-info">
+                <h3>$@(((decimal)ViewBag.TotalRevenue).ToString("N0"))</h3>
+                <span>Total Revenue</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 mb-30">
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">
+                <i class="las la-plane-departure"></i>
+            </div>
+            <div class="admin-stat-info">
+                <h3>@ViewBag.ActiveFlights</h3>
+                <span>Active Flights</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 mb-30">
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">
+                <i class="las la-ticket-alt"></i>
+            </div>
+            <div class="admin-stat-info">
+                <h3>@ViewBag.NewBookings</h3>
+                <span>New Bookings</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 mb-30">
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">
+                <i class="las la-users"></i>
+            </div>
+            <div class="admin-stat-info">
+                <h3>@ViewBag.TotalUsers</h3>
+                <span>Total Users</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xl-12">
+        <div class="card" style="border: none; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.03);">
+            <div class="card-header bg-white" style="border-bottom: 1px solid #f1f1f1; padding: 20px 25px;">
+                <h4 class="mb-0" style="font-family: 'Playfair Display', serif; color: #000033; font-weight: 700;">Recent Reservations</h4>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table mb-0">
+                        <thead style="background: #f8f9fa;">
+                            <tr>
+                                <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Confirmation #</th>
+                                <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Flight</th>
+                                <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Passenger</th>
+                                <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Status</th>
+                                <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var b in Model)
+                            {
+                                <tr>
+                                    <td style="padding: 15px 25px; vertical-align: middle; font-weight: 600; color: #000033;">@(b.ConfirmationNumber ?? b.BlockingNumber)</td>
+                                    <td style="padding: 15px 25px; vertical-align: middle;">@b.FlightNumber (@b.ClassType)</td>
+                                    <td style="padding: 15px 25px; vertical-align: middle;">@b.UserName</td>
+                                    <td style="padding: 15px 25px; vertical-align: middle;">
+                                        @if (b.Status == "Confirmed") {
+                                            <span style="background: rgba(40, 167, 69, 0.1); color: #28a745; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">Confirmed</span>
+                                        } else if (b.Status == "Blocked") {
+                                            <span style="background: rgba(255, 193, 7, 0.1); color: #ffc107; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">Blocked</span>
+                                        } else {
+                                            <span style="background: rgba(220, 53, 69, 0.1); color: #dc3545; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">Cancelled</span>
+                                        }
+                                    </td>
+                                    <td style="padding: 15px 25px; vertical-align: middle; font-weight: 700; color: #0099cc;">$@b.TotalPrice.ToString("0.00")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,365 @@
+@model WebApplication1.Models.Addflight
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "Review & Book";
+    var user = ViewBag.User as WebApplication1.Models.userauth;
+    var classType = ViewBag.ClassType;
+    var price = (decimal)ViewBag.Price;
+    var taxes = (decimal)ViewBag.Taxes;
+    var total = (decimal)ViewBag.Total;
+}
+
+<!-- Banner Section -->
+<section class="banner-section" style="padding-top: 150px; padding-bottom: 80px; min-height: auto;">
+    <div class="banner-element" data-aos="fade-left" data-aos-duration="1200">
+        <img src="~/flynext_assets/images/element/element-1.png" alt="element">
+    </div>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-12 text-center">
+                <div class="banner-content">
+                    <span class="sub-title"><span>Review</span> & Book</span>
+                    <h1 class="title" style="font-size: 40px; margin-bottom: 10px;">Complete Your Reservation</h1>
+                    <p>Flight @Model.FlightNumber &bull; @Model.FromCity to @Model.ToCity</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Booking Section -->
+<section class="ptb-120 bg--gray">
+    <div class="container">
+        <div class="row">
+            
+            <!-- Left Content: Passenger Details, Payment & Policies -->
+            <div class="col-xl-8 col-lg-8 mb-30">
+                
+                <!-- Passenger Details Card -->
+                <div class="card mb-4" style="border: none; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.03);">
+                    <div class="card-body" style="padding: 30px;">
+                        <h4 style="font-family: 'Playfair Display', serif; color: #000033; margin-bottom: 25px;">Passenger Details</h4>
+                        
+                        <div style="background: rgba(0, 153, 204, 0.05); border-left: 4px solid #0099cc; padding: 15px 20px; border-radius: 5px; margin-bottom: 25px;">
+                            <div style="display: flex; align-items: flex-start; gap: 15px;">
+                                <i class="las la-info-circle" style="font-size: 24px; color: #0099cc;"></i>
+                                <div>
+                                    <h6 style="margin: 0 0 5px 0; font-weight: 700; color: #000033;">Logged in as @user.first_name @user.last_name</h6>
+                                    <p style="margin: 0; font-size: 14px; color: #666;">Your profile details have been automatically filled.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-xl-6 col-lg-6 form-group">
+                                <label style="font-weight: 600; color: #333; margin-bottom: 8px;">First Name</label>
+                                <input type="text" class="form--control" value="@user.first_name" readonly style="background: #f8f9fa;">
+                            </div>
+                            <div class="col-xl-6 col-lg-6 form-group">
+                                <label style="font-weight: 600; color: #333; margin-bottom: 8px;">Last Name</label>
+                                <input type="text" class="form--control" value="@user.last_name" readonly style="background: #f8f9fa;">
+                            </div>
+                            <div class="col-xl-6 col-lg-6 form-group">
+                                <label style="font-weight: 600; color: #333; margin-bottom: 8px;">Email Address</label>
+                                <input type="email" class="form--control" value="@user.email" readonly style="background: #f8f9fa;">
+                            </div>
+                            <div class="col-xl-6 col-lg-6 form-group">
+                                <label style="font-weight: 600; color: #333; margin-bottom: 8px;">Phone Number</label>
+                                <input type="text" class="form--control" value="@user.number" readonly style="background: #f8f9fa;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dummy Payment Card -->
+                <div class="card mb-4" style="border: none; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.03);">
+                    <div class="card-body" style="padding: 30px;">
+                        <h4 style="font-family: 'Playfair Display', serif; color: #000033; margin-bottom: 25px;"><i class="las la-credit-card mr-2" style="color: #0099cc;"></i>Payment Information</h4>
+                        <p style="color: #666; margin-bottom: 20px; font-size: 14px;">Please enter your payment details below. <b>Note:</b> This is a dummy payment process.</p>
+                        
+                        <div class="row">
+                            <div class="col-xl-12 form-group">
+                                <label style="font-weight: 600; color: #333; margin-bottom: 8px;">Cardholder Name <span style="color:red;">*</span></label>
+                                <input type="text" id="cardName" class="form--control" placeholder="e.g. John Doe">
+                                <span class="error-msg" id="errName" style="color: #dc3545; font-size: 12px; display: none;">Required</span>
+                            </div>
+                            <div class="col-xl-12 form-group">
+                                <label style="font-weight: 600; color: #333; margin-bottom: 8px;">Card Number <span style="color:red;">*</span></label>
+                                <div style="position: relative;">
+                                    <input type="text" id="cardNumber" class="form--control" placeholder="XXXX XXXX XXXX XXXX" maxlength="19">
+                                    <i class="las la-credit-card" style="position: absolute; right: 15px; top: 15px; font-size: 20px; color: #aaa;"></i>
+                                </div>
+                                <span class="error-msg" id="errNumber" style="color: #dc3545; font-size: 12px; display: none;">Required</span>
+                            </div>
+                            <div class="col-xl-6 col-lg-6 form-group">
+                                <label style="font-weight: 600; color: #333; margin-bottom: 8px;">Expiry Date <span style="color:red;">*</span></label>
+                                <input type="text" id="cardExpiry" class="form--control" placeholder="MM/YY" maxlength="5">
+                                <span class="error-msg" id="errExpiry" style="color: #dc3545; font-size: 12px; display: none;">Required</span>
+                            </div>
+                            <div class="col-xl-6 col-lg-6 form-group">
+                                <label style="font-weight: 600; color: #333; margin-bottom: 8px;">CVV <span style="color:red;">*</span></label>
+                                <input type="password" id="cardCvv" class="form--control" placeholder="XXX" maxlength="3">
+                                <span class="error-msg" id="errCvv" style="color: #dc3545; font-size: 12px; display: none;">Required</span>
+                            </div>
+                        </div>
+                        
+                        <div style="background: rgba(40, 167, 69, 0.05); border: 1px solid rgba(40, 167, 69, 0.2); padding: 15px; border-radius: 5px; margin-top: 10px;">
+                            <p style="margin: 0; font-size: 13px; color: #28a745; font-weight: 600;">
+                                <i class="las la-lock"></i> Your payment is 100% secure and encrypted.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cancellation Policy Card -->
+                <div class="card" style="border: none; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.03);">
+                    <div class="card-body" style="padding: 30px;">
+                        <h4 style="font-family: 'Playfair Display', serif; color: #000033; margin-bottom: 20px;">Cancellation Policy</h4>
+                        
+                        <div class="table-responsive">
+                            <table class="table" style="margin: 0;">
+                                <thead style="background: #f8f9fa;">
+                                    <tr>
+                                        <th style="padding: 15px 20px; border: none; font-weight: 700; color: #333;">Cancellation Timeframe</th>
+                                        <th style="padding: 15px 20px; border: none; font-weight: 700; color: #333; text-align: right;">Refund %</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid #f1f1f1;">
+                                        <td style="padding: 15px 20px; color: #666;">More than 2 weeks before departure</td>
+                                        <td style="padding: 15px 20px; font-weight: 700; color: #28a745; text-align: right;">100% Refund</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid #f1f1f1;">
+                                        <td style="padding: 15px 20px; color: #666;">1 to 2 weeks before departure</td>
+                                        <td style="padding: 15px 20px; font-weight: 700; color: #ffc107; text-align: right;">75% Refund</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 15px 20px; color: #666;">Less than 1 week before departure</td>
+                                        <td style="padding: 15px 20px; font-weight: 700; color: #dc3545; text-align: right;">No Refund</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Sidebar: Trip Summary & Actions -->
+            <div class="col-xl-4 col-lg-4">
+                <div class="card" style="border: none; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.03); position: sticky; top: 120px;">
+                    <div class="card-body" style="padding: 30px;">
+                        
+                        <h4 style="font-family: 'Playfair Display', serif; color: #000033; margin-bottom: 20px;">Trip Configuration</h4>
+                        <!-- Dynamic Selections -->
+                        <div class="form-group mb-3">
+                            <label style="font-weight: 600; color: #333; font-size: 14px;">Class Type</label>
+                            <select id="classTypeSelect" class="form-control" style="border-radius: 8px; border: 1px solid #e5e5e5; height: 45px; background-color: #f8f9fa;">
+                                @if (Model.EconomySeats > 0) {
+                                    <option value="Economy" selected="@(classType == "Economy")" data-price="@Model.EconomyPrice">Economy Class ($@Model.EconomyPrice)</option>
+                                }
+                                @if (Model.BusinessSeats > 0) {
+                                    <option value="Business" selected="@(classType == "Business")" data-price="@Model.BusinessPrice">Business Class ($@Model.BusinessPrice)</option>
+                                }
+                            </select>
+                        </div>
+                        
+                        <div class="form-group mb-4">
+                            <label style="font-weight: 600; color: #333; font-size: 14px;">Passengers</label>
+                            <div class="input-group" style="width: 100%;">
+                                <button class="btn btn-outline-secondary" type="button" id="btnMinus" style="border-radius: 8px 0 0 8px; border-color: #e5e5e5; width: 40px;">-</button>
+                                <input type="text" id="passengerCount" class="form-control text-center" value="1" readonly style="background-color: #fff; border-color: #e5e5e5;">
+                                <button class="btn btn-outline-secondary" type="button" id="btnPlus" style="border-radius: 0 8px 8px 0; border-color: #e5e5e5; width: 40px;">+</button>
+                            </div>
+                        </div>
+
+                        <h4 style="font-family: 'Playfair Display', serif; color: #000033; margin-bottom: 25px;">Trip Summary</h4>
+                        
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                            <span style="color: #666; font-size: 15px;">Flight @Model.FlightNumber (<span id="summaryClass">@classType</span>) x <span id="summaryPax">1</span></span>
+                            <span style="color: #333; font-weight: 700;">$<span id="summaryPrice">@price.ToString("0.00")</span></span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 25px;">
+                            <span style="color: #666; font-size: 15px;">Taxes & Fees (10%)</span>
+                            <span style="color: #333; font-weight: 700;">$<span id="summaryTaxes">@taxes.ToString("0.00")</span></span>
+                        </div>
+                        
+                        <hr style="border-top: 1px solid #f1f1f1; margin: 0 0 25px 0;">
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 25px;">
+                            <span style="color: #333; font-weight: 700; font-size: 16px;">Total Price</span>
+                            <span style="color: #0099cc; font-family: 'Playfair Display', serif; font-weight: 800; font-size: 28px;">$<span id="summaryTotal">@total.ToString("0.00")</span></span>
+                        </div>
+                        
+                        <div style="background: rgba(255, 193, 7, 0.1); border: 1px solid rgba(255, 193, 7, 0.3); padding: 15px; border-radius: 5px; margin-bottom: 25px;">
+                            <div style="display: flex; align-items: flex-start; gap: 10px;">
+                                <i class="las la-clock" style="font-size: 20px; color: #ffc107; margin-top: 2px;"></i>
+                                <div>
+                                    <h6 style="margin: 0 0 5px 0; font-weight: 700; color: #333; font-size: 14px;">Block Option Available</h6>
+                                    <p style="margin: 0; font-size: 12px; color: #666;">Departure is > 2 weeks away. You can block this ticket at no cost.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form action="@Url.Action("Booking", "User")" method="POST" id="buyForm">
+                            <input type="hidden" name="FlightNumber" value="@Model.FlightNumber" />
+                            <input type="hidden" name="ClassType" id="hiddenClassBuy" value="@classType" />
+                            <input type="hidden" name="passengers" id="hiddenPaxBuy" value="1" />
+                            <input type="hidden" name="type" value="buy" />
+                            <button type="button" id="btnBuySubmit" class="btn--base w-100 mb-3" style="display: flex; justify-content: center; align-items: center; gap: 10px; border-radius: 8px; font-weight: 700;">
+                                <i class="las la-credit-card" style="font-size: 20px;"></i> Buy Ticket Now
+                            </button>
+                        </form>
+                        
+                        <form action="@Url.Action("Booking", "User")" method="POST" id="blockForm">
+                            <input type="hidden" name="FlightNumber" value="@Model.FlightNumber" />
+                            <input type="hidden" name="ClassType" id="hiddenClassBlock" value="@classType" />
+                            <input type="hidden" name="passengers" id="hiddenPaxBlock" value="1" />
+                            <input type="hidden" name="type" value="block" />
+                            <button type="submit" class="btn--base w-100" style="background: transparent; color: #000033; border: 1px solid #ccc; display: flex; justify-content: center; align-items: center; gap: 10px; border-radius: 8px;">
+                                <i class="las la-lock" style="font-size: 20px;"></i> Block Ticket (Free)
+                            </button>
+                        </form>
+                        
+                        <div class="text-center" style="margin-top: 25px;">
+                            <p style="margin: 0; font-size: 13px; color: #666; font-weight: 600;">
+                                <i class="las la-award" style="color: #ffc107; font-size: 18px; vertical-align: middle; margin-right: 5px;"></i> Earn <span id="summaryMiles">1000</span> SkyMiles with this trip
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Summary logic
+            const classSelect = document.getElementById('classTypeSelect');
+            const paxInput = document.getElementById('passengerCount');
+            const btnMinus = document.getElementById('btnMinus');
+            const btnPlus = document.getElementById('btnPlus');
+            
+            const sumClass = document.getElementById('summaryClass');
+            const sumPax = document.getElementById('summaryPax');
+            const sumPrice = document.getElementById('summaryPrice');
+            const sumTaxes = document.getElementById('summaryTaxes');
+            const sumTotal = document.getElementById('summaryTotal');
+            const sumMiles = document.getElementById('summaryMiles');
+            
+            const hiddenClassBuy = document.getElementById('hiddenClassBuy');
+            const hiddenPaxBuy = document.getElementById('hiddenPaxBuy');
+            const hiddenClassBlock = document.getElementById('hiddenClassBlock');
+            const hiddenPaxBlock = document.getElementById('hiddenPaxBlock');
+
+            function updateSummary() {
+                let currentPax = parseInt(paxInput.value);
+                let selectedOption = classSelect.options[classSelect.selectedIndex];
+                
+                if (!selectedOption) return;
+
+                let unitPrice = parseFloat(selectedOption.getAttribute('data-price'));
+                let className = selectedOption.value;
+
+                let subTotal = unitPrice * currentPax;
+                let taxes = subTotal * 0.10;
+                let finalTotal = subTotal + taxes;
+
+                // Update text
+                sumClass.textContent = className;
+                sumPax.textContent = currentPax;
+                sumPrice.textContent = subTotal.toFixed(2);
+                sumTaxes.textContent = taxes.toFixed(2);
+                sumTotal.textContent = finalTotal.toFixed(2);
+                sumMiles.textContent = (1000 * currentPax);
+
+                // Update forms
+                hiddenClassBuy.value = className;
+                hiddenPaxBuy.value = currentPax;
+                hiddenClassBlock.value = className;
+                hiddenPaxBlock.value = currentPax;
+            }
+
+            if (classSelect) {
+                classSelect.addEventListener('change', updateSummary);
+            }
+
+            if (btnMinus) {
+                btnMinus.addEventListener('click', function() {
+                    let pax = parseInt(paxInput.value);
+                    if (pax > 1) {
+                        paxInput.value = pax - 1;
+                        updateSummary();
+                    }
+                });
+            }
+
+            if (btnPlus) {
+                btnPlus.addEventListener('click', function() {
+                    let pax = parseInt(paxInput.value);
+                    if (pax < 9) {
+                        paxInput.value = pax + 1;
+                        updateSummary();
+                    }
+                });
+            }
+            
+            if (classSelect && paxInput) {
+                updateSummary();
+            }
+
+            // Payment Form Validation
+            const btnBuySubmit = document.getElementById('btnBuySubmit');
+            const buyForm = document.getElementById('buyForm');
+            
+            btnBuySubmit.addEventListener('click', function(e) {
+                // Check payment details
+                let name = document.getElementById('cardName').value.trim();
+                let number = document.getElementById('cardNumber').value.trim();
+                let expiry = document.getElementById('cardExpiry').value.trim();
+                let cvv = document.getElementById('cardCvv').value.trim();
+
+                let valid = true;
+
+                if(name === "") { document.getElementById('errName').style.display = 'block'; valid = false; }
+                else { document.getElementById('errName').style.display = 'none'; }
+
+                if(number === "") { document.getElementById('errNumber').style.display = 'block'; valid = false; }
+                else { document.getElementById('errNumber').style.display = 'none'; }
+
+                if(expiry === "") { document.getElementById('errExpiry').style.display = 'block'; valid = false; }
+                else { document.getElementById('errExpiry').style.display = 'none'; }
+
+                if(cvv === "") { document.getElementById('errCvv').style.display = 'block'; valid = false; }
+                else { document.getElementById('errCvv').style.display = 'none'; }
+
+                if (valid) {
+                    // Show a quick sweetalert or just submit
+                    buyForm.submit();
+                } else {
+                    // Scroll to payment
+                    document.getElementById('cardName').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+
+            // Format Card Number
+            document.getElementById('cardNumber').addEventListener('input', function (e) {
+                var target = e.target;
+                var position = target.selectionEnd;
+                var length = target.value.length;
+                target.value = target.value.replace(/[^\d]/g, '').replace(/(.{4})/g, '$1 ').trim();
+                target.selectionEnd = position += ((target.value.charAt(position - 1) === ' ' && target.value.charAt(length - 1) === ' ' && length !== target.value.length) ? 1 : 0);
+            });
+
+            // Format Expiry
+            document.getElementById('cardExpiry').addEventListener('input', function (e) {
+                var target = e.target;
+                target.value = target.value.replace(/[^\d]/g, '').replace(/(.{2})/, '$1/').trim();
+                if(target.value.length > 5) target.value = target.value.substring(0, 5);
+            });
+        });
+    </script>
+}

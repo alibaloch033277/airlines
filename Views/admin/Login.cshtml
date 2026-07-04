@@ -1,0 +1,123 @@
+@* @{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Airways</title>
+    <!-- Flynex Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="~/flynext_assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/flynext_assets/css/line-awesome.min.css">
+    
+    <style>
+        body {
+            background-color: #0f1c30; /* Dark admin theme */
+            font-family: 'Mulish', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            color: #fff;
+        }
+        .admin-login-wrapper {
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            background: #19232d;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .admin-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .admin-logo img {
+            max-width: 150px;
+        }
+        .admin-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #dfb162; /* Gold accent */
+        }
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .form-group .icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 15px;
+            color: #888;
+            font-size: 24px;
+        }
+        .form-control {
+            background: #0f1c30;
+            border: 1px solid #2a3a4d;
+            height: 50px;
+            padding-left: 50px;
+            color: #fff;
+            border-radius: 5px;
+        }
+        .form-control:focus {
+            background: #0f1c30;
+            color: #fff;
+            border-color: #dfb162;
+            box-shadow: none;
+        }
+        .form-control::placeholder {
+            color: #6c757d;
+        }
+        .btn-admin {
+            background: #dfb162;
+            color: #19232d;
+            font-weight: 700;
+            height: 50px;
+            border-radius: 5px;
+            border: none;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        .btn-admin:hover {
+            background: #cfa051;
+            color: #19232d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-login-wrapper">
+        <div class="admin-logo">
+            <img src="~/flynext_assets/images/logo.png" alt="Airways Admin">
+        </div>
+        <div class="admin-title">
+            Admin Panel Login
+        </div>
+         <div style="color:red; text-align:center; padding-bottom:20px; font-size:20px;" >@ViewBag.email</div>
+         <div style="color:red; text-align:center; padding-bottom:20px; font-size:20px;" >@ViewBag.wrongemail</div>
+
+        <form action="Login" method="post">
+            <div  class="form-group">
+                <i class="las la-envelope icon"></i>
+                <input type="email"  name="email" class="form-control"  placeholder="email" >
+                
+            </div>
+            <div class="form-group">
+                <i class="las la-lock icon"></i>
+                <input type="password" class="form-control" name="password" placeholder="Password" >
+            </div>
+            <div class="form-group mt-4 mb-0">
+                <button style="cursor:pointer" type="submit" class="btn-admin">Login to Dashboard</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html> *@

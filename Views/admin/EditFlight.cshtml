@@ -1,0 +1,112 @@
+@model WebApplication1.Models.Addflight
+@{
+    ViewData["Title"] = "Edit Flight";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Page Header -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <div>
+        <h3 style="font-family: 'Playfair Display', serif; color: #000033; font-weight: 700; margin: 0;">Edit Flight</h3>
+        <p style="color: #999; font-size: 14px; margin: 5px 0 0 0;">Flight #@Model.FlightNumber</p>
+    </div>
+    <a asp-action="Flight" asp-controller="Admin" style="color: #666; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+        <i class="las la-arrow-left"></i> Back to Flights
+    </a>
+</div>
+
+<div class="admin-card">
+    <form asp-action="EditFlight" method="post">
+        <input type="hidden" name="Id" value="@Model.Id" />
+
+        <div class="row">
+            <div class="col-xl-6 col-lg-6 col-md-6 mb-3">
+                <label style="font-weight: 700; color: #333; margin-bottom: 8px; display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Flight Number</label>
+                <input type="text" class="form-control" name="FlightNumber" value="@Model.FlightNumber" required
+                       style="padding: 12px 16px; border: 1px solid #e5e5e5; border-radius: 8px; font-size: 14px;">
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 mb-3">
+                <label style="font-weight: 700; color: #333; margin-bottom: 8px; display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Airline Name</label>
+                <input type="text" class="form-control" name="AirlineName" value="@Model.AirlineName" required
+                       style="padding: 12px 16px; border: 1px solid #e5e5e5; border-radius: 8px; font-size: 14px;">
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 mb-3">
+                <label style="font-weight: 700; color: #333; margin-bottom: 8px; display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">From City</label>
+                <input type="text" class="form-control" name="FromCity" value="@Model.FromCity" required
+                       style="padding: 12px 16px; border: 1px solid #e5e5e5; border-radius: 8px; font-size: 14px;">
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 mb-3">
+                <label style="font-weight: 700; color: #333; margin-bottom: 8px; display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">To City</label>
+                <input type="text" class="form-control" name="ToCity" value="@Model.ToCity" required
+                       style="padding: 12px 16px; border: 1px solid #e5e5e5; border-radius: 8px; font-size: 14px;">
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 mb-3">
+                <label style="font-weight: 700; color: #333; margin-bottom: 8px; display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Departure Time</label>
+                <input type="datetime-local" class="form-control" name="DepartureTime"
+                       value="@Model.DepartureTime.ToString("yyyy-MM-ddTHH:mm")" required
+                       style="padding: 12px 16px; border: 1px solid #e5e5e5; border-radius: 8px; font-size: 14px;">
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 mb-3">
+                <label style="font-weight: 700; color: #333; margin-bottom: 8px; display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Arrival Time</label>
+                <input type="datetime-local" class="form-control" name="ArrivalTime"
+                       value="@Model.ArrivalTime.ToString("yyyy-MM-ddTHH:mm")" required
+                       style="padding: 12px 16px; border: 1px solid #e5e5e5; border-radius: 8px; font-size: 14px;">
+            </div>
+
+            <div class="col-xl-12 mb-3">
+                <hr style="border-top: 1px solid #f0f0f0;">
+                <p style="font-weight: 700; color: #000033; font-size: 14px; margin-bottom: 15px;">✈ Economy Class</p>
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 mb-3">
+                <label style="font-weight: 700; color: #333; margin-bottom: 8px; display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Economy Seats</label>
+                <input type="number" class="form-control" name="EconomySeats" value="@Model.EconomySeats" min="0" required
+                       style="padding: 12px 16px; border: 1px solid #e5e5e5; border-radius: 8px; font-size: 14px;">
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 mb-3">
+                <label style="font-weight: 700; color: #333; margin-bottom: 8px; display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Economy Price ($)</label>
+                <input type="number" class="form-control" name="EconomyPrice" value="@Model.EconomyPrice" min="0" step="0.01" required
+                       style="padding: 12px 16px; border: 1px solid #e5e5e5; border-radius: 8px; font-size: 14px;">
+            </div>
+
+            <div class="col-xl-12 mb-3">
+                <hr style="border-top: 1px solid #f0f0f0;">
+                <p style="font-weight: 700; color: #000033; font-size: 14px; margin-bottom: 15px;">💼 Business Class</p>
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 mb-3">
+                <label style="font-weight: 700; color: #333; margin-bottom: 8px; display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Business Seats</label>
+                <input type="number" class="form-control" name="BusinessSeats" value="@Model.BusinessSeats" min="0" required
+                       style="padding: 12px 16px; border: 1px solid #e5e5e5; border-radius: 8px; font-size: 14px;">
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-6 mb-3">
+                <label style="font-weight: 700; color: #333; margin-bottom: 8px; display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Business Price ($)</label>
+                <input type="number" class="form-control" name="BusinessPrice" value="@Model.BusinessPrice" min="0" step="0.01" required
+                       style="padding: 12px 16px; border: 1px solid #e5e5e5; border-radius: 8px; font-size: 14px;">
+            </div>
+
+            <div class="col-xl-6 col-lg-6 col-md-6 mb-3">
+                <label style="font-weight: 700; color: #333; margin-bottom: 8px; display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Status</label>
+                <select class="form-control" name="Status" style="padding: 12px 16px; border: 1px solid #e5e5e5; border-radius: 8px; font-size: 14px;">
+                    @if (Model.Status == "Active")
+                    {
+                        <option value="Active" selected>Active</option>
+                        <option value="Inactive">Inactive</option>
+                    }
+                    else
+                    {
+                        <option value="Active">Active</option>
+                        <option value="Inactive" selected>Inactive</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-xl-12 mt-3">
+                <button type="submit" class="btn-bw" style="padding: 12px 35px; font-size: 14px;">
+                    <i class="las la-save mr-2"></i> Save Changes
+                </button>
+                <a asp-action="Flight" asp-controller="Admin" class="btn-bw-outline ml-3" style="padding: 12px 25px; font-size: 14px; text-decoration: none;">
+                    Cancel
+                </a>
+            </div>
+        </div>
+    </form>
+</div>

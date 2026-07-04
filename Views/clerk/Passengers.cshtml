@@ -1,0 +1,53 @@
+@model IEnumerable<WebApplication1.Models.userauth>
+@{
+    Layout = "_ClerkLayout";
+    ViewData["Title"] = "Passenger Directory";
+}
+
+<div class="row mb-4">
+    <div class="col-xl-12 d-flex justify-content-between align-items-center">
+        <h3 style="font-family: 'Playfair Display', serif; color: #111; font-weight: 700;">Passenger Directory</h3>
+        <span style="color: #666; font-size: 14px;">Total: @Model.Count() passengers</span>
+    </div>
+</div>
+
+<div class="card" style="border: none; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.03);">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead style="background: #f8f9fa;">
+                    <tr>
+                        <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">#</th>
+                        <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Name</th>
+                        <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Email</th>
+                        <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Phone</th>
+                        <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">Gender</th>
+                        <th style="padding: 15px 25px; border-bottom: none; font-weight: 700; color: #666;">SkyMiles</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" style="text-align:center; padding: 40px; color: #999;">No passengers found.</td>
+                        </tr>
+                    }
+                    @{ int i = 1; }
+                    @foreach (var p in Model)
+                    {
+                        <tr>
+                            <td style="padding: 15px 25px; vertical-align: middle; color: #999;">@(i++)</td>
+                            <td style="padding: 15px 25px; vertical-align: middle; font-weight: 700; color: #111;">@p.first_name @p.last_name</td>
+                            <td style="padding: 15px 25px; vertical-align: middle;">@p.email</td>
+                            <td style="padding: 15px 25px; vertical-align: middle;">@p.number</td>
+                            <td style="padding: 15px 25px; vertical-align: middle;">@p.gender</td>
+                            <td style="padding: 15px 25px; vertical-align: middle; font-weight: 700; color: #0099cc;">
+                                @p.SkyMiles <i class="las la-award" style="color: #ffc107;"></i>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

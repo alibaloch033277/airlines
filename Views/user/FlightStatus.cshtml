@@ -1,0 +1,588 @@
+@model WebApplication1.Models.Addflight
+@{
+    ViewData["Title"] = "Flight Status";
+    Layout = "_UserLayout";
+    
+    var searchedFlight = Context.Request.Query["flightNumber"].ToString();
+    bool isSearch = !string.IsNullOrEmpty(searchedFlight);
+}
+
+@section Styles {
+    <style>
+        /* Flight Status Page Specific Styles */
+        .fs-hero {
+            background: linear-gradient(135deg, #0c1625 0%, #1e3a8a 60%, #2563eb 100%);
+            padding: 100px 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fs-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.04) 0%, transparent 50%);
+        }
+
+        .fs-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .fs-hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .fs-hero h1 span {
+            color: #60a5fa;
+        }
+
+        .fs-hero p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.05rem;
+            margin-bottom: 32px;
+        }
+
+        /* Search Card */
+        .fs-search-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 28px 32px;
+            max-width: 650px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: left;
+        }
+
+        .fs-search-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 16px;
+            align-items: end;
+        }
+
+        .fs-search-card .btn {
+            height: 50px;
+            padding: 0 35px;
+            white-space: nowrap;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* Result Section */
+        .fs-result-section {
+            padding: 50px 0 60px;
+            background: #f8f9fa;
+        }
+
+        /* Status Result Card */
+        .fs-result-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #e5e5e5;
+            max-width: 850px;
+            margin: 0 auto;
+            animation: slideUp 0.5s ease;
+        }
+
+        @@keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Card Header */
+        .fs-card-header {
+            padding: 20px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .fs-flight-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .fs-flight-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #2563eb;
+            font-size: 0.85rem;
+        }
+
+        .fs-flight-num {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #000033;
+        }
+
+        .fs-flight-date {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .fs-status-tag {
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .fs-status-tag.on-time {
+            background: #ecfdf5;
+            color: #059669;
+            border: 1px solid #a7f3d0;
+        }
+
+        .fs-status-tag.delayed {
+            background: #fef3c7;
+            color: #d97706;
+            border: 1px solid #fde68a;
+        }
+
+        .fs-status-tag.landed {
+            background: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+        }
+        
+        .fs-status-tag.cancelled {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        /* Route Section */
+        .fs-route {
+            padding: 36px 32px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .fs-airport {
+            text-align: center;
+            flex-shrink: 0;
+            min-width: 120px;
+        }
+
+        .fs-airport-code {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #000033;
+            line-height: 1;
+        }
+
+        .fs-airport-city {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .fs-airport-time {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-top: 10px;
+        }
+
+        .fs-airport-sched {
+            font-size: 0.7rem;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        /* Progress Line */
+        .fs-progress {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fs-progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fs-progress-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #60a5fa);
+            border-radius: 999px;
+            transition: width 1s ease;
+        }
+
+        .fs-progress-plane {
+            position: absolute;
+            top: -9px;
+            color: #2563eb;
+            font-size: 1.1rem;
+            transition: left 1s ease;
+        }
+
+        .fs-progress-label {
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .fs-duration {
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: 600;
+            background: #f8f9fa;
+            padding: 4px 14px;
+            border-radius: 50px;
+            border: 1px solid #e5e5e5;
+        }
+
+        /* Details Grid */
+        .fs-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .fs-detail-item {
+            padding: 20px 24px;
+            text-align: center;
+            border-right: 1px solid #e5e5e5;
+        }
+
+        .fs-detail-item:last-child {
+            border-right: none;
+        }
+
+        .fs-detail-icon {
+            font-size: 1.2rem;
+            color: #2563eb;
+            margin-bottom: 8px;
+        }
+
+        .fs-detail-label {
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .fs-detail-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #000033;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto;
+            border: 1px solid #fca5a5;
+            font-weight: 600;
+        }
+
+        @@media (max-width: 768px) {
+            .fs-hero {
+                padding: 90px 20px 40px;
+            }
+
+            .fs-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .fs-search-row {
+                grid-template-columns: 1fr;
+            }
+
+            .fs-route {
+                flex-direction: column;
+                gap: 16px;
+                padding: 24px 20px;
+            }
+
+            .fs-airport-code {
+                font-size: 1.6rem;
+            }
+
+            .fs-progress {
+                width: 100%;
+            }
+
+            .fs-details {
+                grid-template-columns: 1fr;
+            }
+
+            .fs-detail-item {
+                border-right: none;
+                border-bottom: 1px solid #e5e5e5;
+            }
+        }
+    </style>
+}
+
+<!-- Hero Search Section -->
+<section class="fs-hero">
+    <div class="fs-hero-content">
+        <h1>Track Your <span>Flight</span></h1>
+        <p>Enter your flight number to get real-time status and flight details.</p>
+
+        <div class="fs-search-card">
+            <form action="@Url.Action("FlightStatus", "User")" method="GET">
+                <div class="fs-search-row">
+                    <div class="form-group mb-0">
+                        <label class="form-label" style="font-weight: 700; color: #000033; margin-bottom: 8px;">Flight Number</label>
+                        <input type="text" class="form-control" name="flightNumber" placeholder="e.g. PK-301" value="@searchedFlight" required style="height: 50px; border-radius: 8px; border: 1px solid #e5e5e5; padding-left: 15px;">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="background: #2563eb; border: none;">
+                        <i class="fa-solid fa-magnifying-glass mr-2"></i> Track Flight
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Result Section -->
+<section class="fs-result-section">
+    <div class="container">
+        @if (isSearch)
+        {
+            if (Model != null)
+            {
+                <div class="fs-updates-title" style="max-width: 850px; margin: 0 auto 20px;">
+                    <div class="live-dot"></div> Search Result
+                </div>
+                // Render single flight
+                var flight = Model;
+                var totalDuration = flight.ArrivalTime - flight.DepartureTime;
+                var timePassed = DateTime.Now - flight.DepartureTime;
+                double progressPercent = 0;
+                string flightStateMsg = "";
+                
+                if (DateTime.Now < flight.DepartureTime) {
+                    progressPercent = 0;
+                    flightStateMsg = $"Departs in {Math.Round((flight.DepartureTime - DateTime.Now).TotalHours, 1)} hours";
+                } 
+                else if (DateTime.Now > flight.ArrivalTime) {
+                    progressPercent = 100;
+                    flightStateMsg = "Flight Landed";
+                }
+                else {
+                    progressPercent = (timePassed.TotalSeconds / totalDuration.TotalSeconds) * 100;
+                    flightStateMsg = $"In Air - {Math.Round((flight.ArrivalTime - DateTime.Now).TotalHours, 1)}h remaining";
+                }
+
+                string statusClass = "on-time";
+                string statusIcon = "fa-circle-check";
+                if (flight.Status == "Delayed") { statusClass = "delayed"; statusIcon = "fa-clock"; }
+                if (flight.Status == "Cancelled") { statusClass = "cancelled"; statusIcon = "fa-ban"; }
+                if (progressPercent >= 100) { statusClass = "landed"; statusIcon = "fa-plane-arrival"; }
+
+                <div class="fs-result-card mb-4">
+                    <!-- Header -->
+                    <div class="fs-card-header">
+                        <div class="fs-flight-badge">
+                            <div class="fs-flight-logo"><i class="fa-solid fa-plane"></i></div>
+                            <div>
+                                <div class="fs-flight-num">Flight @flight.FlightNumber</div>
+                                <div class="fs-flight-date">@flight.DepartureTime.ToString("MMM dd, yyyy") &bull; @flight.AirlineName</div>
+                            </div>
+                        </div>
+                        <div class="fs-status-tag @statusClass">
+                            <i class="fa-solid @statusIcon"></i> @(progressPercent >= 100 && flight.Status != "Cancelled" ? "Landed" : flight.Status)
+                        </div>
+                    </div>
+
+                    <!-- Route + Progress -->
+                    <div class="fs-route">
+                        <div class="fs-airport">
+                            <div class="fs-airport-code">@flight.FromCity.Substring(0, Math.Min(3, flight.FromCity.Length)).ToUpper()</div>
+                            <div class="fs-airport-city">@flight.FromCity</div>
+                            <div class="fs-airport-time">@flight.DepartureTime.ToString("hh:mm tt")</div>
+                            <div class="fs-airport-sched">Departure</div>
+                        </div>
+
+                        <div class="fs-progress">
+                            <div class="fs-duration"><i class="fa-solid fa-clock"></i> @Math.Round(totalDuration.TotalHours, 1)h total</div>
+                            <div class="fs-progress-bar">
+                                <div class="fs-progress-fill" style="width: @progressPercent%; background: @(progressPercent >= 100 ? "linear-gradient(90deg, #10b981, #34d399)" : "linear-gradient(90deg, #2563eb, #60a5fa)");"></div>
+                                @if (progressPercent > 0 && progressPercent < 100)
+                                {
+                                    <div class="fs-progress-plane" style="left: calc(@progressPercent% - 10px);">
+                                        <i class="fa-solid fa-plane"></i>
+                                    </div>
+                                }
+                            </div>
+                            <div class="fs-progress-label">@flightStateMsg</div>
+                        </div>
+
+                        <div class="fs-airport">
+                            <div class="fs-airport-code">@flight.ToCity.Substring(0, Math.Min(3, flight.ToCity.Length)).ToUpper()</div>
+                            <div class="fs-airport-city">@flight.ToCity</div>
+                            <div class="fs-airport-time">@flight.ArrivalTime.ToString("hh:mm tt")</div>
+                            <div class="fs-airport-sched">Arrival</div>
+                        </div>
+                    </div>
+
+                    <!-- Details Grid -->
+                    <div class="fs-details">
+                        <div class="fs-detail-item">
+                            <div class="fs-detail-icon"><i class="fa-solid fa-plane-up"></i></div>
+                            <div class="fs-detail-label">Airline</div>
+                            <div class="fs-detail-value">@flight.AirlineName</div>
+                        </div>
+                        <div class="fs-detail-item">
+                            <div class="fs-detail-icon"><i class="fa-solid fa-chair"></i></div>
+                            <div class="fs-detail-label">Available Seats</div>
+                            <div class="fs-detail-value">@(flight.EconomySeats + flight.BusinessSeats)</div>
+                        </div>
+                        <div class="fs-detail-item">
+                            <div class="fs-detail-icon"><i class="fa-solid fa-tag"></i></div>
+                            <div class="fs-detail-label">Starting Price</div>
+                            <div class="fs-detail-value">$@flight.EconomyPrice</div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="error-message">
+                    <i class="fa-solid fa-circle-exclamation mr-2"></i> We couldn't find any flight with the number "@searchedFlight". Please check the number and try again.
+                </div>
+            }
+        }
+        else
+        {
+            var myFlights = ViewBag.MyFlights as List<WebApplication1.Models.Addflight>;
+            if (myFlights != null && myFlights.Any())
+            {
+                <div class="fs-updates-title" style="max-width: 850px; margin: 0 auto 20px;">
+                    <div class="live-dot"></div> Your Booked Flights
+                </div>
+                
+                foreach (var flight in myFlights)
+                {
+                    var totalDuration = flight.ArrivalTime - flight.DepartureTime;
+                    var timePassed = DateTime.Now - flight.DepartureTime;
+                    double progressPercent = 0;
+                    string flightStateMsg = "";
+                    
+                    if (DateTime.Now < flight.DepartureTime) {
+                        progressPercent = 0;
+                        flightStateMsg = $"Departs in {Math.Round((flight.DepartureTime - DateTime.Now).TotalHours, 1)} hours";
+                    } 
+                    else if (DateTime.Now > flight.ArrivalTime) {
+                        progressPercent = 100;
+                        flightStateMsg = "Flight Landed";
+                    }
+                    else {
+                        progressPercent = (timePassed.TotalSeconds / totalDuration.TotalSeconds) * 100;
+                        flightStateMsg = $"In Air - {Math.Round((flight.ArrivalTime - DateTime.Now).TotalHours, 1)}h remaining";
+                    }
+
+                    string statusClass = "on-time";
+                    string statusIcon = "fa-circle-check";
+                    if (flight.Status == "Delayed") { statusClass = "delayed"; statusIcon = "fa-clock"; }
+                    if (flight.Status == "Cancelled") { statusClass = "cancelled"; statusIcon = "fa-ban"; }
+                    if (progressPercent >= 100) { statusClass = "landed"; statusIcon = "fa-plane-arrival"; }
+
+                    <div class="fs-result-card mb-4" onclick="document.querySelector('input[name=flightNumber]').value='@flight.FlightNumber'; window.scrollTo({top:0, behavior:'smooth'});">
+                        <!-- Header -->
+                        <div class="fs-card-header">
+                            <div class="fs-flight-badge">
+                                <div class="fs-flight-logo"><i class="fa-solid fa-plane"></i></div>
+                                <div>
+                                    <div class="fs-flight-num">Flight @flight.FlightNumber</div>
+                                    <div class="fs-flight-date">@flight.DepartureTime.ToString("MMM dd, yyyy") &bull; @flight.AirlineName</div>
+                                </div>
+                            </div>
+                            <div class="fs-status-tag @statusClass">
+                                <i class="fa-solid @statusIcon"></i> @(progressPercent >= 100 && flight.Status != "Cancelled" ? "Landed" : flight.Status)
+                            </div>
+                        </div>
+
+                        <!-- Route + Progress -->
+                        <div class="fs-route">
+                            <div class="fs-airport">
+                                <div class="fs-airport-code">@flight.FromCity.Substring(0, Math.Min(3, flight.FromCity.Length)).ToUpper()</div>
+                                <div class="fs-airport-city">@flight.FromCity</div>
+                                <div class="fs-airport-time">@flight.DepartureTime.ToString("hh:mm tt")</div>
+                                <div class="fs-airport-sched">Departure</div>
+                            </div>
+
+                            <div class="fs-progress">
+                                <div class="fs-duration"><i class="fa-solid fa-clock"></i> @Math.Round(totalDuration.TotalHours, 1)h total</div>
+                                <div class="fs-progress-bar">
+                                    <div class="fs-progress-fill" style="width: @progressPercent%; background: @(progressPercent >= 100 ? "linear-gradient(90deg, #10b981, #34d399)" : "linear-gradient(90deg, #2563eb, #60a5fa)");"></div>
+                                    @if (progressPercent > 0 && progressPercent < 100)
+                                    {
+                                        <div class="fs-progress-plane" style="left: calc(@progressPercent% - 10px);">
+                                            <i class="fa-solid fa-plane"></i>
+                                        </div>
+                                    }
+                                </div>
+                                <div class="fs-progress-label">@flightStateMsg</div>
+                            </div>
+
+                            <div class="fs-airport">
+                                <div class="fs-airport-code">@flight.ToCity.Substring(0, Math.Min(3, flight.ToCity.Length)).ToUpper()</div>
+                                <div class="fs-airport-city">@flight.ToCity</div>
+                                <div class="fs-airport-time">@flight.ArrivalTime.ToString("hh:mm tt")</div>
+                                <div class="fs-airport-sched">Arrival</div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div style="text-align: center; color: #888; padding: 40px;">
+                    <i class="fa-solid fa-plane-slash mb-3" style="font-size: 3rem; color: #ccc;"></i>
+                    <h4 style="color: #666; font-weight: 600;">No Booked Flights</h4>
+                    <p>You don't have any booked flights to track. Search for a flight above!</p>
+                </div>
+            }
+        }
+    </div>
+</section>

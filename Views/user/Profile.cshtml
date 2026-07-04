@@ -1,0 +1,166 @@
+@model WebApplication1.Models.userauth
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "My Profile";
+}
+
+<!-- Profile Banner -->
+<section class="banner-section" style="padding-top: 150px; padding-bottom: 80px; min-height: auto;">
+    <div class="banner-element" data-aos="fade-left" data-aos-duration="1200">
+        <img src="~/flynext_assets/images/element/element-1.png" alt="element">
+    </div>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-12 text-center">
+                <div class="banner-content">
+                    <div style="width: 100px; height: 100px; border-radius: 50%; background: #0099cc; border: 4px solid #fff; display: flex; align-items: center; justify-content: center; text-transform:capitalize; font-size: 32px; font-weight: 700; color: #fff; margin: 0 auto 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                        @Model.first_name.Substring(0,1)
+                    </div>
+                  
+                    <h1 class="title" style="font-size: 40px; color: #fff; text-align: center; width: 100%; display: block;">@Model.first_name @Model.last_name</h1>
+                    
+                    <p style="margin-top: -10px; width: 100%; display: block; text-align: center !important; color: rgba(255, 255, 255, 0.8);">@Model.email</p>
+                    <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 8px 20px; border-radius: 30px; margin-top: 10px;">
+                        <i class="las la-award" style="font-size: 24px; color: #ffc107;"></i>
+                        <span style="font-size: 16px; font-weight: 600; color: #fff;">SkyMiles Member &nbsp;|&nbsp; <span style="color: #0099cc;">@Model.SkyMiles pts</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Profile Content -->
+<section class="contact-section ptb-120 bg--gray">
+    <div class="container">
+        <div class="row">
+            
+            <!-- Left Sidebar -->
+            <div class="col-xl-4 col-lg-4 mb-30">
+                <!-- Nav Card -->
+                <div class="card" style="border: none; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.03); margin-bottom: 30px;">
+                    <div class="card-body p-0">
+                        <ul style="list-style: none; margin: 0; padding: 0;">
+                            <li style="border-bottom: 1px solid #f1f1f1;">
+                                <a href="@Url.Action("Profile", "User")" style="display: block; padding: 18px 25px; color: #0099cc; font-weight: 700; background: rgba(0, 153, 204, 0.05); border-left: 3px solid #0099cc;">
+                                    <i class="las la-user mr-2" style="font-size: 20px;"></i> Personal Information
+                                </a>
+                            </li>
+                            <li style="border-bottom: 1px solid #f1f1f1;">
+                                <a href="@Url.Action("MyTickets", "User")" style="display: block; padding: 18px 25px; color: #666; font-weight: 600;">
+                                    <i class="las la-ticket-alt mr-2" style="font-size: 20px;"></i> My Reservations
+                                </a>
+                            </li>
+                            <li style="border-bottom: 1px solid #f1f1f1;">
+                                <a href="@Url.Action("FlightStatus", "User")" style="display: block; padding: 18px 25px; color: #666; font-weight: 600;">
+                                    <i class="las la-plane-departure mr-2" style="font-size: 20px;"></i> Flight Status
+                                </a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("Logout", "User")" style="display: block; padding: 18px 25px; color: #dc3545; font-weight: 600;">
+                                    <i class="las la-sign-out-alt mr-2" style="font-size: 20px;"></i> Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- SkyMiles Card -->
+                <div class="card" style="border: none; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.03); background: linear-gradient(135deg, #000033 0%, #0099cc 100%); color: #fff;">
+                    <div class="card-body" style="padding: 30px;">
+                        <h5 style="color: #fff; font-size: 14px; opacity: 0.8; margin-bottom: 5px;">SkyMiles Balance</h5>
+                        <h2 style="color: #fff; font-weight: 800; font-size: 36px; margin-bottom: 5px;">@Model.SkyMiles</h2>
+                        <p style="color: #fff; font-size: 14px; opacity: 0.8;">Keep booking to earn more points!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Content -->
+            <div class="col-xl-8 col-lg-8 mb-30">
+                <div class="contact-form-area" style="background: #fff; border-radius: 10px; padding: 40px; box-shadow: 0 5px 20px rgba(0,0,0,0.03);">
+                    <div class="d-flex justify-content-between align-items-center mb-4 pb-3" style="border-bottom: 1px solid #f1f1f1;">
+                        <h3 class="title" style="margin: 0; font-family: 'Playfair Display', serif; color: #000033;">Personal Information</h3>
+                        <button type="button" class="btn--base" id="edit-btn" onclick="toggleEdit()" style="padding: 8px 20px; font-size: 14px;"><i class="las la-pen mr-1"></i> Edit</button>
+                    </div>
+
+                    @if(TempData["SuccessMsg"] != null)
+                    {
+                        <div class="alert alert-success" style="border-radius: 8px;">
+                            <i class="las la-check-circle mr-2"></i> @TempData["SuccessMsg"]
+                        </div>
+                    }
+
+                    <form asp-action="Profile" asp-controller="User" method="post" class="contact-form" id="profile-form">
+                        
+                        <h5 style="font-size: 14px; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">Basic Details</h5>
+                        <div class="row">
+                            <div class="col-xl-6 col-lg-6 form-group">
+                                <label style="font-weight: 600; color: #333; margin-bottom: 8px;">First Name</label>
+                                <input type="text" name="first_name" class="form--control" value="@Model.first_name" disabled style="background: #f8f9fa;">
+                            </div>
+                            <div class="col-xl-6 col-lg-6 form-group">
+                                <label style="font-weight: 600; color: #333; margin-bottom: 8px;">Last Name</label>
+                                <input type="text" name="last_name" class="form--control" value="@Model.last_name" disabled style="background: #f8f9fa;">
+                            </div>
+                        </div>
+
+                        <h5 style="font-size: 14px; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; margin-top: 10px;">Contact Information</h5>
+                        <div class="row">
+                            <div class="col-xl-6 col-lg-6 form-group">
+                                <label style="font-weight: 600; color: #333; margin-bottom: 8px;">Email Address</label>
+                                <input type="email" class="form--control" value="@Model.email" disabled style="background: #f8f9fa; cursor: not-allowed;" title="Email cannot be changed">
+                            </div>
+                            <div class="col-xl-6 col-lg-6 form-group">
+                                <label style="font-weight: 600; color: #333; margin-bottom: 8px;">Phone Number</label>
+                                <input type="tel" name="number" class="form--control" value="@Model.number" disabled style="background: #f8f9fa;">
+                            </div>
+                            <div class="col-xl-12 form-group">
+                                <label style="font-weight: 600; color: #333; margin-bottom: 8px;">Address</label>
+                                <textarea name="address" class="form--control" rows="2" disabled style="background: #f8f9fa;">@Model.address</textarea>
+                            </div>
+                            <div class="col-xl-12 form-group">
+                                <label style="font-weight: 600; color: #333; margin-bottom: 8px;">Credit Card Number (For quick booking)</label>
+                                <input type="text" name="CreditCardNumber" class="form--control" value="@Model.CreditCardNumber" placeholder="XXXX-XXXX-XXXX-XXXX" disabled style="background: #f8f9fa;">
+                            </div>
+                        </div>
+
+                        <div class="row" id="save-btn-wrap" style="display:none; margin-top: 20px;">
+                            <div class="col-xl-12 form-group">
+                                <button type="button" class="btn--base" onclick="cancelEdit()" style="background: transparent; color: #000033; border: 1px solid #ccc;"><i class="las la-times mr-1"></i> Cancel</button>
+                                <button type="submit" class="btn--base ml-2"><i class="las la-save mr-1"></i> Save Changes</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        function toggleEdit() {
+            const inputs = document.querySelectorAll('#profile-form input[type="text"], #profile-form input[type="tel"], #profile-form textarea');
+            const btn = document.getElementById('edit-btn');
+            const saveBtnWrap = document.getElementById('save-btn-wrap');
+
+            inputs.forEach(i => {
+                i.disabled = false;
+                i.style.background = '#fff';
+            });
+            btn.style.display = 'none';
+            saveBtnWrap.style.display = 'flex';
+        }
+        
+        function cancelEdit() {
+            const inputs = document.querySelectorAll('#profile-form input, #profile-form textarea');
+            inputs.forEach(i => {
+                i.disabled = true;
+                i.style.background = '#f8f9fa';
+            });
+            document.getElementById('edit-btn').style.display = 'inline-block';
+            document.getElementById('save-btn-wrap').style.display = 'none';
+        }
+    </script>
+}

@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "ConfirmTicket";
+}
+
+
+        <div class="page-header" style="padding-top: 30px;">
+            <div class="container-sm text-center">
+                <h1 class="page-header-title text-gold">Confirm Blocked Ticket</h1>
+                <p class="page-header-desc">Complete the payment for your blocked ticket to secure your reservation.</p>
+            </div>
+        </div>
+
+        <section class="section-sm pt-0">
+            <div class="container-sm">
+                <!-- 3.5 Confirm Ticket -->
+                <div class="card card-glass mb-6">
+                    <form>
+                        <div class="flex items-center gap-4">
+                            <div class="form-group flex-1 m-0">
+                                <label class="form-label">Blocking Number</label>
+                                <input type="text" class="form-control" value="BLK-90123" required>
+                            </div>
+                            <button type="button" class="btn btn-outline" style="margin-top: 24px;">Load Details</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 class="mb-4">Payment Summary</h3>
+                    
+                    <div class="flex-between p-4 rounded-md mb-4 bg-card-hover" style="background: var(--bg-card-hover);">
+                        <div>
+                            <div class="font-bold text-lg">London (LHR) <i class="fa-solid fa-arrow-right mx-2"></i> New York (JFK)</div>
+                            <div class="text-sm text-secondary mt-1">Flight AW-210 &bull; Nov 15, 2024</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm text-secondary">Total Due</div>
+                            <div class="font-bold text-lg text-gold">$1,100.00</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-5">
+                        <label class="form-label">Charge To</label>
+                        <input type="text" class="form-control" value="Visa ending in 4242 (from profile)" readonly>
+                    </div>
+
+                    <button class="btn btn-gold btn-full" onclick="showToast('Payment Successful. Confirmation #: CNF-ABC123', 'success')">
+                        <i class="fa-solid fa-credit-card"></i> Pay & Confirm Reservation
+                    </button>
+                </div>
+            </div>
+        </section>
+    

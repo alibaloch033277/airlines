@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    @* <title>@ViewData["Title"] - Admin Dashboard</title> *@
+    <!-- Admin Dashboard Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Flynex CSS -->
+    <link rel="stylesheet" href="~/flynext_assets/css/fontawesome-all.min.css">
+    <link rel="stylesheet" href="~/flynext_assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/flynext_assets/css/swiper.min.css">
+    <link rel="stylesheet" href="~/flynext_assets/css/line-awesome.min.css">
+    <link rel="stylesheet" href="~/flynext_assets/css/style.css">
+
+    <!-- Admin Dashboard Specific Overrides -->
+    <style>
+        body { background-color: #f4f6f9; color: #111; font-family: 'Inter', sans-serif !important; margin: 0; }
+        .admin-wrapper { display: flex; min-height: 100vh; position: relative; }
+        
+        .admin-sidebar {
+            width: 280px;
+            background: #000000;
+            color: #fff;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.05);
+            z-index: 1000;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        /* Sidebar Toggle Button */
+        .sidebar-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            background: #000;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            flex-shrink: 0;
+        }
+        .sidebar-toggle:hover { background: #222; }
+        
+        /* Animated Hamburger Lines */
+        .sidebar-toggle .bar {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            position: absolute;
+            left: 10px;
+        }
+        .sidebar-toggle .bar:nth-child(1) { top: 13px; }
+        .sidebar-toggle .bar:nth-child(2) { top: 20px; width: 16px; }
+        .sidebar-toggle .bar:nth-child(3) { top: 27px; }
+        
+        /* Cross animation when sidebar is open */
+        .sidebar-toggle.active .bar:nth-child(1) {
+            top: 20px;
+            transform: rotate(45deg);
+        }
+        .sidebar-toggle.active .bar:nth-child(2) {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+        .sidebar-toggle.active .bar:nth-child(3) {
+            top: 20px;
+            transform: rotate(-45deg);
+        }
+        
+        /* Dark Overlay Backdrop */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .sidebar-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        /* Responsive Breakpoint */
+        @@media (max-width: 991px) {
+            .sidebar-toggle { display: flex; }
+            
+            .admin-sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100vh;
+                width: 280px;
+                transform: translateX(-100%);
+            }
+            .admin-sidebar.open {
+                transform: translateX(0);
+            }
+            .sidebar-close-btn { display: block !important; }
+            
+            .admin-topbar {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+            .admin-topbar-title { font-size: 18px !important; }
+            
+            .admin-main { padding: 20px !important; }
+            
+            .admin-card { padding: 15px !important; overflow-x: auto; }
+            .admin-card-header { flex-direction: column !important; gap: 12px !important; align-items: flex-start !important; }
+            
+            .admin-table th, .admin-table td { 
+                padding: 10px 8px !important; 
+                font-size: 12px !important; 
+                white-space: nowrap !important; 
+            }
+            
+            .admin-stat-card { padding: 15px !important; gap: 12px !important; }
+            .admin-stat-icon { width: 45px !important; height: 45px !important; font-size: 22px !important; }
+            .admin-stat-content h3 { font-size: 20px !important; }
+        }
+        
+        @@media (max-width: 576px) {
+            .admin-topbar { height: 65px !important; padding: 0 15px !important; }
+            .admin-profile-info { display: none; }
+            .admin-main { padding: 15px !important; }
+        }
+        
+        .admin-brand {
+            padding: 25px 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .admin-brand-inner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .sidebar-close-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+        }
+        
+        .admin-brand img { width: 140px; filter: grayscale(100%) brightness(200%); } /* Make logo black & white */
+        
+        .admin-nav {
+            padding: 30px 0;
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: none;
+        }
+        .admin-nav::-webkit-scrollbar { display: none; }
+        
+        .admin-nav .nav-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #888;
+            padding: 0 30px;
+            margin-bottom: 15px;
+            margin-top: 20px;
+            font-weight: 700;
+        }
+        .admin-nav .nav-title:first-child { margin-top: 0; }
+        
+        .admin-nav a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 30px;
+            color: rgba(255,255,255,0.7);
+            font-size: 16px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .admin-nav a:hover, .admin-nav a.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #fff;
+        }
+        
+        .admin-nav a i { font-size: 20px; width: 24px; text-align: center; }
+        
+        .admin-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-width: 0;
+        }
+        
+        .admin-topbar {
+            background: #fff;
+            height: 80px;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+            z-index: 90;
+        }
+        
+        .admin-topbar-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #000;
+            margin: 0;
+        }
+        
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .admin-profile-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #000;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .admin-profile-info h6 { margin: 0; font-size: 14px; font-weight: 700; color: #000; }
+        .admin-profile-info span { font-size: 12px; color: #666; }
+        
+        .admin-main {
+            padding: 40px;
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        
+        /* Dashboard Card Overrides */
+        .admin-stat-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+        }
+        
+        .admin-stat-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
+        
+        .admin-stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            background: #f4f6f9;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+        
+        .admin-stat-content h3 { margin: 0 0 5px 0; font-weight: 700; font-size: 28px; color: #000; }
+        .admin-stat-content p { margin: 0; color: #666; font-size: 14px; }
+        
+        /* Table Styles */
+        .admin-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+        }
+        
+        .admin-table th { border-bottom: 2px solid #eee; padding: 15px 15px; color: #000; font-weight: 700; text-align: left; }
+        .admin-table td { padding: 15px 15px; border-bottom: 1px solid #f4f4f4; color: #333; vertical-align: middle; text-align: left; }
+        
+        /* Custom Button */
+        .btn-bw {
+            background: #000 !important;
+            color: #fff !important;
+            border: 1px solid #000 !important;
+            border-radius: 8px !important;
+            font-weight: 600;
+            padding: 8px 20px;
+            transition: all 0.3s;
+        }
+        .btn-bw:hover {
+            background: #333 !important;
+            border-color: #333 !important;
+            color: #fff !important;
+        }
+        .btn-bw-outline {
+            background: transparent !important;
+            color: #000 !important;
+            border: 1px solid #000 !important;
+            border-radius: 8px !important;
+            font-weight: 600;
+            padding: 6px 15px;
+            transition: all 0.3s;
+        }
+        .btn-bw-outline:hover {
+            background: #000 !important;
+            color: #fff !important;
+        }
+        
+    </style>
+    @* @RenderSection("Styles", required: false) *@
+</head>
+<body>
+
+    <!-- Dark Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="admin-brand">
+                <div class="admin-brand-inner">
+                    <i class="las la-plane-departure" style="font-size: 32px; color: #0099cc;"></i>
+                    <h4 style="color: #fff; margin: 0; font-family: 'Playfair Display', serif;">Airways<span style="color: #0099cc;">Admin</span></h4>
+                </div>
+                <button class="sidebar-close-btn" onclick="toggleSidebar()"><i class="las la-times"></i></button>
+            </div>
+               <nav class="admin-nav">
+                <div class="nav-title">Core Modules</div>
+
+                <a asp-controller="admin" asp-action="Dashboard">
+                    <i class="las la-chart-pie"></i> Dashboard
+                </a>
+
+                <a asp-controller="admin" asp-action="Flight">
+                    <i class="las la-plane"></i> Flight Management
+                </a>
+
+                <a asp-controller="admin" asp-action="PopularDestinations">
+                    <i class="las la-star"></i> Popular Destinations
+                </a>
+
+                <a asp-controller="admin" asp-action="Reservations">
+                    <i class="las la-ticket-alt"></i> Reservations
+                </a>
+
+                <div class="nav-title">System</div>
+
+                <a asp-controller="admin" asp-action="Users">
+                    <i class="las la-users"></i> User Accounts
+                </a>
+
+                <a asp-controller="admin" asp-action="Clerks">
+                    <i class="las la-user-tie"></i> Clerk Management
+                </a>
+
+
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="admin-content">
+            <header class="admin-topbar">
+                <!-- Sidebar Toggle Button -->
+                <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+                @* <h2 class="admin-topbar-title">@ViewData["Title"]</h2> *@
+                <div style="display: flex; align-items: center; gap: 15px; margin-left: auto;">
+                    <div class="admin-profile">
+                        <div class="admin-profile-info text-right">
+                            <h6 style="margin: 0; font-weight: 700;font-family:sans-serif;"></h6>
+                            @if (Context.Session.GetString("username") != null)
+                            {
+                                <span>Welcome @Context.Session.GetString("username")</span>
+                            }
+                        </div>
+                        <div class="admin-profile-avatar">
+                            @if (Context.Session.GetString("username") != null)
+                            {
+                                <span> @Context.Session.GetString("username").Substring(0, 1).ToUpper()</span>
+                            }
+                        </div>
+                    </div>
+                    <a asp-controller="User" asp-action="logout" class="logout-btn" style="background: #111; color: #fff; padding: 7px 15px; border-radius: 6px; font-size: 13px; font-weight: 700; text-decoration: none;">Logout <i class="las la-sign-out-alt"></i></a>
+                </div>
+            </header>
+
+            <main class="admin-main">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/flynext_assets/js/jquery.js"></script>
+    <script src="~/flynext_assets/js/bootstrap.min.js"></script> 
+    
+     <script>
+        function toggleSidebar() {
+            var sidebar = document.getElementById('adminSidebar');
+            var toggle = document.getElementById('sidebarToggle');
+            var overlay = document.getElementById('sidebarOverlay');
+            
+            sidebar.classList.toggle('open');
+            toggle.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            // Prevent body scroll when sidebar is open
+            if (sidebar.classList.contains('open')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+    </script>
+    
+    @* @RenderSection("Scripts", required: false) *@
+</body>
+</html>

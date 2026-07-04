@@ -1,0 +1,177 @@
+@model IEnumerable<WebApplication1.Models.Booking>
+@{
+    Layout = "_UserLayout";
+    ViewData["Title"] = "My Reservations";
+    var flights = ViewBag.Flights as IEnumerable<WebApplication1.Models.Addflight>;
+}
+
+<!-- Banner -->
+<section class="banner-section" style="padding-top: 150px; padding-bottom: 80px; min-height: auto;">
+    <div class="banner-element" data-aos="fade-left" data-aos-duration="1200">
+        <img src="~/flynext_assets/images/element/element-1.png" alt="element">
+    </div>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-12 text-center">
+                <div class="banner-content">
+                    <span class="sub-title"><span>Your</span> Bookings</span>
+                    <h1 class="title" style="font-size: 40px; color: #fff;">My Reservations</h1>
+                    <p style="color: rgba(255, 255, 255, 0.8);">View, manage, confirm, reschedule, or cancel your tickets.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<section class="contact-section ptb-120 bg--gray">
+    <div class="container">
+        <div class="row">
+            
+            <!-- Left Sidebar -->
+            <div class="col-xl-4 col-lg-4 mb-30">
+                <div class="card" style="border: none; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.03); margin-bottom: 30px;">
+                    <div class="card-body p-0">
+                        <ul style="list-style: none; margin: 0; padding: 0;">
+                            <li style="border-bottom: 1px solid #f1f1f1;">
+                                <a href="@Url.Action("Profile", "User")" style="display: block; padding: 18px 25px; color: #666; font-weight: 600;">
+                                    <i class="las la-user mr-2" style="font-size: 20px;"></i> Personal Information
+                                </a>
+                            </li>
+                            <li style="border-bottom: 1px solid #f1f1f1;">
+                                <a href="@Url.Action("MyTickets", "User")" style="display: block; padding: 18px 25px; color: #0099cc; font-weight: 700; background: rgba(0, 153, 204, 0.05); border-left: 3px solid #0099cc;">
+                                    <i class="las la-ticket-alt mr-2" style="font-size: 20px;"></i> My Reservations
+                                </a>
+                            </li>
+                            <li style="border-bottom: 1px solid #f1f1f1;">
+                                <a href="@Url.Action("FlightStatus", "User")" style="display: block; padding: 18px 25px; color: #666; font-weight: 600;">
+                                    <i class="las la-plane-departure mr-2" style="font-size: 20px;"></i> Flight Status
+                                </a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("Logout", "User")" style="display: block; padding: 18px 25px; color: #dc3545; font-weight: 600;">
+                                    <i class="las la-sign-out-alt mr-2" style="font-size: 20px;"></i> Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Content (Tickets) -->
+            <div class="col-xl-8 col-lg-8 mb-30">
+                
+                @if(TempData["SuccessMsg"] != null)
+                {
+                    <div class="alert alert-success" style="border-radius: 8px; margin-bottom: 25px; border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                        <i class="las la-check-circle mr-2" style="font-size: 20px;"></i> @TempData["SuccessMsg"]
+                    </div>
+                }
+                
+                @if(TempData["msg"] != null)
+                {
+                    <div class="alert alert-danger" style="border-radius: 8px; margin-bottom: 25px; border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                        <i class="las la-exclamation-circle mr-2" style="font-size: 20px;"></i> @TempData["msg"]
+                    </div>
+                }
+
+                @if (!Model.Any())
+                {
+                    <div style="background: #fff; border-radius: 10px; padding: 60px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.03);">
+                        <i class="las la-ticket-alt" style="font-size: 60px; color: #eee; display: block; margin-bottom: 15px;"></i>
+                        <h4 style="color: #999; font-weight: 600;">You have no reservations yet.</h4>
+                        <a href="@Url.Action("Index", "User")" class="btn--base mt-3">Book a Flight</a>
+                    </div>
+                }
+
+                @foreach (var ticket in Model)
+                {
+                    var flight = flights?.FirstOrDefault(f => f.FlightNumber == ticket.FlightNumber);
+                    
+                    <div class="card mb-4" style="border: none; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); overflow: hidden;">
+                        
+                        <!-- Header -->
+                        <div style="background: @(ticket.Status == "Confirmed" ? "#f0fdf4" : ticket.Status == "Blocked" ? "#fffbeb" : "#fef2f2"); padding: 15px 25px; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                            <div>
+                                @if (ticket.Status == "Confirmed") {
+                                    <span style="background: #22c55e; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Confirmed</span>
+                                    <div style="font-weight: 700; color: #000033; margin-top: 8px;">Confirmation #: <span style="font-family: monospace; font-size: 16px; color: #22c55e;">@ticket.ConfirmationNumber</span></div>
+                                }
+                                else if (ticket.Status == "Blocked") {
+                                    <span style="background: #f59e0b; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Blocked</span>
+                                    <div style="font-weight: 700; color: #000033; margin-top: 8px;">Blocking #: <span style="font-family: monospace; font-size: 16px; color: #f59e0b;">@ticket.BlockingNumber</span></div>
+                                }
+                                else {
+                                    <span style="background: #ef4444; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Cancelled</span>
+                                    <div style="font-weight: 700; color: #000033; margin-top: 8px;">Ticket #: <span style="font-family: monospace; font-size: 16px; color: #ef4444;">@(ticket.ConfirmationNumber ?? ticket.BlockingNumber)</span></div>
+                                }
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="color: #666; font-size: 13px; font-weight: 600;">@ticket.BookingDate.ToString("MMM dd, yyyy")</div>
+                                <div style="font-weight: 700; color: #000033;">@ticket.AirlineName @ticket.FlightNumber</div>
+                            </div>
+                        </div>
+
+                        <!-- Body (Flight Info) -->
+                        <div style="padding: 25px;">
+                            
+                            @if (ticket.Status == "Blocked")
+                            {
+                                <div style="background: rgba(245, 158, 11, 0.1); border-left: 3px solid #f59e0b; padding: 12px 20px; margin-bottom: 25px; border-radius: 4px; color: #b45309; font-size: 14px; font-weight: 600;">
+                                    <i class="las la-clock mr-1" style="font-size: 18px; vertical-align: middle;"></i> 
+                                    Action Required: Confirm payment to secure your ticket.
+                                </div>
+                            }
+
+                            <div style="display: flex; align-items: center; justify-content: space-between; text-align: center;">
+                                <div style="flex: 1;">
+                                    <div style="font-size: 26px; font-weight: 800; color: #000033; font-family: 'Playfair Display', serif;">@(flight?.FromCity ?? "Origin")</div>
+                                    <div style="color: #666; font-size: 13px; margin-top: 5px;">@(flight != null ? flight.DepartureTime.ToString("hh:mm tt") : "")</div>
+                                </div>
+                                <div style="flex: 1; position: relative;">
+                                    <div style="width: 100%; height: 2px; background: #eee; position: absolute; top: 50%; left: 0; z-index: 1;"></div>
+                                    <i class="las la-plane" style="font-size: 24px; color: #0099cc; position: relative; z-index: 2; background: #fff; padding: 0 15px;"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="font-size: 26px; font-weight: 800; color: #000033; font-family: 'Playfair Display', serif;">@(flight?.ToCity ?? "Destination")</div>
+                                    <div style="color: #666; font-size: 13px; margin-top: 5px;">@(flight != null ? flight.ArrivalTime.ToString("hh:mm tt") : "")</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer Actions -->
+                        <div style="background: #fafafa; padding: 15px 25px; border-top: 1px solid #f5f5f5; display: flex; justify-content: space-between; align-items: center;">
+                            <div style="color: #666; font-size: 13px; font-weight: 600;">
+                                <i class="las la-user mr-1" style="font-size: 16px; vertical-align: middle;"></i> @ticket.PassengersCount Passenger (@ticket.ClassType) &nbsp;|&nbsp; <span style="color: #000033; font-weight: 700;">$@ticket.TotalPrice.ToString("0.00")</span>
+                            </div>
+                            
+                            <div style="display: flex; gap: 10px;">
+                                @if (ticket.Status == "Confirmed")
+                                {
+                                    <form asp-action="Cancel" asp-controller="User" method="post" onsubmit="return confirm('Are you sure you want to cancel this ticket?');">
+                                        <input type="hidden" name="ticketNumber" value="@ticket.ConfirmationNumber" />
+                                        <button type="submit" class="btn--base" style="background: transparent; color: #ef4444; border: 1px solid #ef4444; padding: 8px 15px; font-size: 12px;">Cancel</button>
+                                    </form>
+                                }
+                                else if (ticket.Status == "Blocked")
+                                {
+                                    <form asp-action="Cancel" asp-controller="User" method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to remove this block?');">
+                                        <input type="hidden" name="ticketNumber" value="@ticket.BlockingNumber" />
+                                        <button type="submit" class="btn--base" style="background: transparent; color: #666; border: 1px solid #ccc; padding: 8px 15px; font-size: 12px;">Cancel Block</button>
+                                    </form>
+                                    
+                                    <form asp-action="ConfirmTicket" asp-controller="User" method="post" style="display:inline;">
+                                        <input type="hidden" name="blockingNumber" value="@ticket.BlockingNumber" />
+                                        <button type="submit" class="btn--base" style="background: #f59e0b; padding: 8px 15px; font-size: 12px; border: 1px solid #f59e0b;"><i class="las la-check mr-1"></i> Confirm Ticket</button>
+                                    </form>
+                                }
+                            </div>
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</section>

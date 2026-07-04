@@ -1,0 +1,103 @@
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Add New Flight";
+}
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+    <div>
+        <h3 style="font-family: 'Playfair Display', serif; color: #000033; font-weight: 700; margin: 0;">Add New Flight</h3>
+        <p style="color: #999; font-size: 14px; margin: 5px 0 0 0;">Fill in the details to schedule a new flight</p>
+    </div>
+    <a asp-action="Flight" asp-controller="Admin" style="color: #666; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+        <i class="las la-arrow-left"></i> Back to Flights
+    </a>
+</div>
+
+<div class="admin-card">
+    <form method="post" asp-action="AddFlight">
+        <div class="row">
+
+            <!-- Row 1: Flight Number + Airline -->
+            <div class="col-md-6 mb-3">
+                <label style="font-weight:700;color:#333;font-size:13px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px;">Flight Number</label>
+                <input type="text" name="FlightNumber" class="form-control" placeholder="e.g. PK303" required style="padding:10px 14px;border:1px solid #e5e5e5;border-radius:8px;font-size:14px;">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label style="font-weight:700;color:#333;font-size:13px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px;">Airline Name</label>
+                <select name="AirlineName" class="form-control" required style="padding:10px 14px;border:1px solid #e5e5e5;border-radius:8px;font-size:14px;height:auto;">
+                    <option value="">Select Airline</option>
+                    <option value="PIA">PIA</option>
+                    <option value="Emirates">Emirates</option>
+                    <option value="FlyDubai">FlyDubai</option>
+                    <option value="Qatar Airways">Qatar Airways</option>
+                    <option value="Turkish Airlines">Turkish Airlines</option>
+                    <option value="Etihad Airways">Etihad Airways</option>
+                    <option value="Air Arabia">Air Arabia</option>
+                    <option value="Saudia">Saudia</option>
+                </select>
+            </div>
+
+            <!-- Row 2: From + To -->
+            <div class="col-md-6 mb-3">
+                <label style="font-weight:700;color:#333;font-size:13px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px;">From City</label>
+                <input type="text" name="FromCity" class="form-control" placeholder="e.g. Karachi" required style="padding:10px 14px;border:1px solid #e5e5e5;border-radius:8px;font-size:14px;">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label style="font-weight:700;color:#333;font-size:13px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px;">To City</label>
+                <input type="text" name="ToCity" class="form-control" placeholder="e.g. Dubai" required style="padding:10px 14px;border:1px solid #e5e5e5;border-radius:8px;font-size:14px;">
+            </div>
+
+            <!-- Row 3: Departure + Arrival -->
+            <div class="col-md-6 mb-3">
+                <label style="font-weight:700;color:#333;font-size:13px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px;">Departure Time</label>
+                <input type="datetime-local" name="DepartureTime" class="form-control" required style="padding:10px 14px;border:1px solid #e5e5e5;border-radius:8px;font-size:14px;">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label style="font-weight:700;color:#333;font-size:13px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px;">Arrival Time</label>
+                <input type="datetime-local" name="ArrivalTime" class="form-control" required style="padding:10px 14px;border:1px solid #e5e5e5;border-radius:8px;font-size:14px;">
+            </div>
+
+            <!-- Divider -->
+            <div class="col-12"><hr style="border-top:1px solid #f0f0f0;margin:5px 0 15px;"></div>
+
+            <!-- Row 4: Economy Seats + Price -->
+            <div class="col-md-6 mb-3">
+                <label style="font-weight:700;color:#333;font-size:13px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px;">✈ Economy Seats</label>
+                <input type="number" name="EconomySeats" class="form-control" placeholder="150" min="0" required style="padding:10px 14px;border:1px solid #e5e5e5;border-radius:8px;font-size:14px;">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label style="font-weight:700;color:#333;font-size:13px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px;">✈ Economy Price ($)</label>
+                <input type="number" name="EconomyPrice" class="form-control" placeholder="250" min="0" step="0.01" required style="padding:10px 14px;border:1px solid #e5e5e5;border-radius:8px;font-size:14px;">
+            </div>
+
+            <!-- Row 5: Business Seats + Price -->
+            <div class="col-md-6 mb-3">
+                <label style="font-weight:700;color:#333;font-size:13px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px;">💼 Business Seats</label>
+                <input type="number" name="BusinessSeats" class="form-control" placeholder="20" min="0" required style="padding:10px 14px;border:1px solid #e5e5e5;border-radius:8px;font-size:14px;">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label style="font-weight:700;color:#333;font-size:13px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px;">💼 Business Price ($)</label>
+                <input type="number" name="BusinessPrice" class="form-control" placeholder="800" min="0" step="0.01" required style="padding:10px 14px;border:1px solid #e5e5e5;border-radius:8px;font-size:14px;">
+            </div>
+
+            <!-- Row 6: Status (half width) -->
+            <div class="col-md-6 mb-4">
+                <label style="font-weight:700;color:#333;font-size:13px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px;">Status</label>
+                <select name="Status" class="form-control" style="padding:10px 14px;border:1px solid #e5e5e5;border-radius:8px;font-size:14px;height:auto;">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+
+            <!-- Buttons -->
+            <div class="col-12">
+                <button type="submit" class="btn-bw" style="padding:11px 35px;font-size:14px;">
+                    <i class="las la-plane mr-2"></i> Save Flight
+                </button>
+                <a asp-action="Flight" asp-controller="Admin" class="btn-bw-outline ml-3" style="padding:11px 25px;font-size:14px;text-decoration:none;">
+                    Cancel
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
